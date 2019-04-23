@@ -4,7 +4,12 @@ Welcome to the ESYSim wiki!
 
 # History
 
-The whole project can trace back to 2013.1 when our research group starts to work on simulators. In 2014, 
+The whole project can trace back to 2013 when our research team got Simplescalar and Popnet. 
+In 2014, VisualNoC starts. Meanwhile, ESYNet and ESYMap still develop without name.
+By 2015, our team has make a lot of modification on Simplescalar and Popnet. Meanwhile, one simulator used to study Mapping Algorithm is developped as well. Moreover, VisualNoC has been quite complete after several iteration. Thus, in 2015, the whole project is named ESY after the room number of servers.
+In 2016, VisualNoC joins university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
+In 2017,  to extend the simulator from  RTL tools added to extend the project from . ESYSim won grade price in the Graduate electronic design competition， which is the former of CPIPC.
+
 
 # Acknowledgement
 
