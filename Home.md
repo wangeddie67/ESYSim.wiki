@@ -5,11 +5,14 @@ Welcome to the ESYSim wiki!
 # History
 
 The whole project can trace back to 2013 when our research team got Simplescalar and Popnet. 
-In 2014, VisualNoC starts. Meanwhile, ESYNet and ESYMap still develop without name.
-By 2015, our team has make a lot of modification on Simplescalar and Popnet. Meanwhile, one simulator used to study Mapping Algorithm is developped as well. Moreover, VisualNoC has been quite complete after several iteration. Thus, in 2015, the whole project is named ESY after the room number of servers.
-In 2016, VisualNoC joins university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
-In 2017,  to extend the simulator from  RTL tools added to extend the project from . ESYSim won grade price in the Graduate electronic design competition， which is the former of CPIPC.
 
+In 2014, VisualNoC is started to help debugging fault-tolerant routing algorithm. It is the first simulator project named separately. 
+
+By 2015, our team has make a lot of modification on Simplescalar and Popnet. Meanwhile, we have develop one simulator used to study Mapping Algorithm. Moreover, VisualNoC works quit well after several iteration. Thus, in 2015, the ESYSim project is raised to organize all the simulator projects in our group. ESY is Chinese pronounce of the room number of our servers. ESYSim contains four major port: esyalpha, esynet, esymap and visualnoc.
+
+In 2016, VisualNoC joins university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
+
+In 2017, ESYSim has been extend from software to hardware as well as from NoC to Many-core system. The prototype of esynetrtl, esyarch and visualarch have been added into the project. ESYSim won Grand Price in the Integrated Circuit Design Contest in the Chinese Graduate Electronic Design Contest, which is the predecessors of Integrated Circuit Design Context in CPIPC.
 
 # Acknowledgement
 
