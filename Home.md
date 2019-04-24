@@ -17,30 +17,45 @@ At first, download the code from github. Then compile codes on your machine. ESY
 * gcc/g++ compiler;
 * Qt5 and above;
 * python.
-The components are compiled separately.
 
-## Compile ESYAlpha
-
-Enter the folder for ESYAlpha and compile by MakeFile.
+The components are compiled separately. Please enter following folder in following order and run `make` command.
+* Compile ESYAlpha
 ```shell
 cd $ESYSIM_ROOT/esyalpha
+make clean
 make
 ```
-To clean the object and executable file, use `make clean`.
-
-NOTE: If ESYNet has been compile individually before, please clean ESYNet first. Otherwise, the interface between core model and NoC model cannot be compiled.
-
-## Compile ESYNet
-
-Enter the folder for ESYNet and compile by MakeFile.
+* Compile ESYNet
 ```shell
 cd $ESYSIM_ROOT/esynet
+make cleanall
 make
 ```
-To clean the object and executable file, use `make clean`.
-To clean the depened library (IO interface, TinyXml and power model), use `make cleanall`
+* Compile QtParallel
+```shell
+cd $ESYSIM_ROOT/qtparallel
+qmake
+make
+```
+* Compile Qwt for visualization tools
+```shell
+cd $ESYSIM_ROOT/visualtool/qwt
+qmake
+make
+```
+* Compile VisualNoC
+```shell
+cd $ESYSIM_ROOT/visualtool
+qmake visualnoc.pro
+make
+```
+* Compile VisualArch
+```shell
+cd $ESYSIM_ROOT/visualtool
+qmake visualarch.pro
+make
+```
 
-NOTE: If ESYAlpha has been compile individually before, please clean ESYNet first. Otherwise, the interface between core model and NoC model will report error.
 
 # History
 
