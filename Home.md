@@ -12,15 +12,11 @@ ESYSim is a tool collection for many-core system simulation. It contains:
 
 # Installation
 
-At first, download the code from github. Then compile codes on your machine. ESYSim supports following environment:
-* All tools support Linux OS:
-  * gcc/g++ compiler;
-  * Qt5 and above;
-  * python.
-* ESYNet, VisualNoC and VisualArch supports Window OS:
-  * MSVS compiler;
-  * Qt5 and above;
-  * python.
+At first, download the code from github. Then compile codes on your machine. ESYSim needs system environment as follow:
+* All tools support Linux OS. ESYNet, VisualNoC and VisualArch also supports Window OS.
+* gcc/g++ compiler;
+* Qt5 and above;
+* python.
 
 # History
 
