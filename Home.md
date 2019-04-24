@@ -3,12 +3,12 @@ Welcome to the ESYSim wiki!
 # Components
 
 ESYSim is a tool collection for many-core system simulation. It contains:
-* esyalpha: many-core system simulator with cycle-accurate core model.
-* esymap: many-core system simulator with light-weight core model.
-* esynet: cycle-accurate network-on-chip simulator.
-* esynetrtl: RTL network-on-chip generator.
-* visualnoc: virtualization platform for network-on-chip.
-* visualarch: virtualization platform for the many-core system.
+* ESYAlpha: many-core system simulator with cycle-accurate core model.
+* ESYMap: many-core system simulator with light-weight core model.
+* ESYNet: cycle-accurate network-on-chip simulator.
+* ESYNetRtl: RTL network-on-chip generator.
+* VisualNoC: virtualization platform for network-on-chip.
+* VisualArch: virtualization platform for the many-core system.
 
 # Installation
 
@@ -17,6 +17,12 @@ At first, download the code from github. Then compile codes on your machine. ESY
 * gcc/g++ compiler;
 * Qt5 and above;
 * python.
+The components are compiled separately.
+
+## Compile ESYAlpha
+
+Enter the folder for ESYAlpha. 
+`cd $ESYSIM_ROOT/esyalpha`
 
 # History
 
