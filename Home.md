@@ -21,11 +21,26 @@ The components are compiled separately.
 
 ## Compile ESYAlpha
 
-Enter the folder for ESYAlpha and compile
+Enter the folder for ESYAlpha and compile by MakeFile.
 ```shell
 cd $ESYSIM_ROOT/esyalpha
 make
 ```
+To clean the object and executable file, use `make clean`.
+
+NOTE: If ESYNet has been compile individually before, please clean ESYNet first. Otherwise, the interface between core model and NoC model cannot be compiled.
+
+## Compile ESYNet
+
+Enter the folder for ESYNet and compile by MakeFile.
+```shell
+cd $ESYSIM_ROOT/esynet
+make
+```
+To clean the object and executable file, use `make clean`.
+To clean the depened library (IO interface, TinyXml and power model), use `make cleanall`
+
+NOTE: If ESYAlpha has been compile individually before, please clean ESYNet first. Otherwise, the interface between core model and NoC model will report error.
 
 # History
 
