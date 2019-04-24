@@ -10,9 +10,17 @@ ESYSim is a tool collection for many-core system simulation. It contains:
 * visualnoc: virtualization platform for network-on-chip.
 * visualarch: virtualization platform for the many-core system.
 
-# Documents
+# Installation
 
-## Installation
+At first, download the code from github. Then compile codes on your machine. ESYSim supports following environment:
+* All tools support Linux OS:
+  * gcc/g++ compiler;
+  * Qt5 and above;
+  * python.
+* ESYNet, VisualNoC and VisualArch supports Window OS:
+  * MSVS compiler;
+  * Qt5 and above;
+  * python.
 
 # History
 
