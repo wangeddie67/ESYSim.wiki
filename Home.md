@@ -2,7 +2,13 @@ Welcome to the ESYSim wiki!
 
 # Features
 
-ESYSim is a collection of simulators and debug tools for many-core system and NoCs. 
+ESYSim is a tool collection for many-core system simulation. It contains:
+* esyalpha: many-core system simulator with cycle-accurate core model.
+* esymap: many-core system simulator with light-weight core model.
+* esynet: cycle-accurate network-on-chip simulator.
+* esynetrtl: RTL network-on-chip generator.
+* visualnoc: virtualization platform for network-on-chip.
+* visualarch: virtualization platform for the many-core system.
 
 # History
 
