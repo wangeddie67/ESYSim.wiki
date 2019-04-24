@@ -1,6 +1,6 @@
 Welcome to the ESYSim wiki!
 
-# Features
+# Components
 
 ESYSim is a tool collection for many-core system simulation. It contains:
 * esyalpha: many-core system simulator with cycle-accurate core model.
@@ -9,6 +9,10 @@ ESYSim is a tool collection for many-core system simulation. It contains:
 * esynetrtl: RTL network-on-chip generator.
 * visualnoc: virtualization platform for network-on-chip.
 * visualarch: virtualization platform for the many-core system.
+
+# Documents
+
+## Installation
 
 # History
 
