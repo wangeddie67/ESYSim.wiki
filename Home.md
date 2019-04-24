@@ -58,7 +58,7 @@ make
 
 # Documents
 Detail documents for all tools:
-* [ESYNet](ESYNet)
+* [ESYNet User Manual](ESYNet User Manual)
 
 # History
 
