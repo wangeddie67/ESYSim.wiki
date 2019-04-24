@@ -2,24 +2,26 @@ Welcome to the ESYSim wiki!
 
 # Features
 
+ESYSim is a collection of simulators and debug tools for many-core system and NoCs. 
+
 # History
 
-The whole project can trace back to 2013 when our research team got Simplescalar and Popnet. 
+The whole project can trace back to 2013 when our research team got Simplescalar and Popnet.
 
-In 2014, VisualNoC is started to help debugging fault-tolerant routing algorithm. It is the first simulator project named separately. 
+In 2014, VisualNoC, one of the major components, was developed to debug the fault-tolerant routing algorithm. It is the first simulator project named separately.
 
-By 2015, our team has make a lot of modification on Simplescalar and Popnet. Meanwhile, we have develop one simulator used to study Mapping Algorithm. Moreover, VisualNoC works quit well after several iteration. Thus, in 2015, the ESYSim project is raised to organize all the simulator projects in our group. ESY is Chinese pronounce of the room number of our servers. ESYSim contains four major port: esyalpha, esynet, esymap and visualnoc.
+By 2015, our team has made much modification on Simplescalar and Popnet. Meanwhile, we have developed one simulator used to study Mapping Algorithm. Moreover, VisualNoC works quite well after several iterations. Thus, in 2015, the ESYSim project is raised to organize all the simulator projects in our group. ESY is Chinese pronounce of the room number of our servers. ESYSim project contains four major port: esyalpha, esynet, esymap, and visualnoc.
 
-In 2016, VisualNoC joins university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
+In 2016, VisualNoC joined university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
 
-In 2017, ESYSim has been extend from software to hardware as well as from NoC to Many-core system. The prototype of esynetrtl, esyarch and visualarch have been added into the project. ESYSim won Grand Price in the Integrated Circuit Design Contest in the Chinese Graduate Electronic Design Contest, which is the predecessors of Integrated Circuit Design Context in CPIPC.
+In 2017, ESYSim was extended from software to hardware as well as from NoC to Many-core system. The prototype of esynetrtl, esyarch and visualarch have been added into the project. ESYSim won Grand Price in the Integrated Circuit Design Contest in the Chinese Graduate Electronic Design Contest, which is the predecessors of Integrated Circuit Design Context in CPIPC.
 
 # Acknowledgement
 
 At first, to response the intellectual property, we would like to thank the developers of SimpleScalar and Popnet, which is the foundation of ESYSim. We also thanks open-source project TinyXML and Qwt, which is also used in ESYSim.
 
-We would like to thank our former members who have contributed their illegent and hardwork to this project. In the order of their grade: Hui Dong (2012), Tingbin Chu (2012), Xiaofan Zhang (2013), Yang Huang (2014), Xinxin Lin (2014). Hope they have an excellent life.
+We want to thank our former members who have contributed their intelligent, creative and hard work to this project. In the order of their grade: Hui Dong (2012), Tingbin Chu (2012), Xiaofan Zhang (2013), Yang Huang (2014), Xinxin Lin (2014). We wish them an excellent career and a beautiful life.
 
-We also would like to thank Prof. Axel Jantsch from TU Wien and Prof. Masoumeh Ebrahimi from KTH. They have gived us valuable suggestion. 
+We would like to thank Dr. Huang from UESTC, China. The project would not exist without his support. It is not common to support a project purely about the simulator. 
 
-Last but not least, we would like to thank Dr. Huang from UESTC, China. The project would not exist without his support. 
+We also would like to thank Prof. Axel Jantsch from TU Wien and Prof. Masoumeh Ebrahimi from KTH. They have given us valuable suggestions.  
