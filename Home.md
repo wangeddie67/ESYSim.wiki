@@ -21,8 +21,11 @@ The components are compiled separately.
 
 ## Compile ESYAlpha
 
-Enter the folder for ESYAlpha. 
-`cd $ESYSIM_ROOT/esyalpha`
+Enter the folder for ESYAlpha and compile
+```shell
+cd $ESYSIM_ROOT/esyalpha
+make
+```
 
 # History
 
