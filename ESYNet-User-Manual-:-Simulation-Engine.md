@@ -16,7 +16,7 @@ The simulation time depends on the number of events. For example, if the NoC is 
 
 # Event definition in ESYNet
 
-ESYNet defines five events, includes: packet generation (`EVG`), router pipeline (`ROUTER`), link transmission (`WIRE`), credit transmission (`CREDIT`) and NI read (`NIREAD`).
+ESYNet defines five events, includes: [packet generation](#Packet-generation-event) (`EVG`), [router pipeline](#Router-pipeline) (`ROUTER`), link transmission (`WIRE`), credit transmission (`CREDIT`) and NI read (`NIREAD`).
 
 ESYNet provides `EsynetMessEvent` to define the event structure. The class is defined in `esynet_mess_event.h` and `esynet_mess_event.cc`. `m_event_time` means the time when the simulation engine should respond to this event. The events are ordered by this field. `m_mess_type` means the event type. The group of `m_src_id`, `m_src_pc` and `m_src_vc` as well as the group of `m_des_id`, `m_des_pc` and `m_des_vc` specify which simulation component should be called to respond this event. Each event structure contains a field of flit structure to store more information. The flit structure is defined in `esynet_flit.h` and described in [Flit structure]().
 
