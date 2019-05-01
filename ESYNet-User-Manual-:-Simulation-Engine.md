@@ -1,6 +1,8 @@
 ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. In this chapter, we first introduce the conception of event-driven simulation. After that, we introduce how ESYNet implements the simulation engine.
 * [Event-driven Simulation](#Event-driven-Simulation)
-* [Event definition](#Event-definition)
+* [Event queue](#Event-queue)
+* [Event structure](#Event-structure)
+* [Events in ESYNet](#Events-in-ESYNet)
 
 # Event-driven Simulation
 
@@ -14,11 +16,28 @@ The simulation engine continues the iteration until all the events in the event 
 
 The simulation time depends on the number of events. For example, if the NoC is not under heavy traffic, the simulation time can be very fast because there is not much event. On the other hand, the simulation accuracy depends on the fine-grain of event definitions.
 
-# Event definition
+# Event queue
+
+ESYNet provides `EsynetMessQueue` as the event queue. The class is defined in `esynet_mess_queue.h` and `esynet_mess_queue.cc`. `EsynetMessQueue` inherts from `multiset` so that it can automatically sort items within the queue. The overload operator function of `EsynetMessEvent` is defined in `esynet_mess_queue.cc`.
+
+The construction function inserts the first `ROUTER` event into the queue so that the simulation can start.
+
+`EsynetMessQueue` provides two methods to insert events. `addMessage` should be provides the reference to an event and the event are inserted directly. `insertMsg` should be provides the necessary field and the event are created and inserted. 
+
+`EsynetMessQueue` provides `simulator` to perform the simulation. All the events not later than `sim_cycle` (before and equal) are handled by the event queue. 
+
+`EsynetMessQueue` calls the simulation component through a pointer to NoC `mp_sim_platform`. In another word, `EsynetMessQueue` only recoganizes one simulation component which contains the entire NoC. See also [Simulation platform]().
+
+| WARNING: be careful to baz the quux before initializing the retro encabulator! |
+| --- |
+
+# Event structure
 
 ESYNet defines five events, includes: [packet generation](#Packet-generation-event) (`EVG`), [router pipeline](#Router-pipeline) (`ROUTER`), [link transmission](Link-transmission-event) (`WIRE`), [credit transmission](Credit-transmission-event) (`CREDIT`) and [NI read](NI-read-event) (`NIREAD`).
 
 ESYNet provides `EsynetMessEvent` to define the event structure. The class is defined in `esynet_mess_event.h` and `esynet_mess_event.cc`. `m_event_time` means the time when the simulation engine should respond to this event. The events are ordered by this field. `m_mess_type` means the event type. The group of `m_src_id`, `m_src_pc` and `m_src_vc` as well as the group of `m_des_id`, `m_des_pc` and `m_des_vc` specify which simulation component should be called to respond this event. Each event structure contains a field of flit structure to store more information. The flit structure is defined in `esynet_flit.h` and described in [Flit structure]().
+
+# Events in ESYNet
 
 ## Packet generation event
 
