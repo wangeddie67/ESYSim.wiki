@@ -1,6 +1,6 @@
 ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. In this chapter, we first introduce the conception of event-driven simulation. After that, we introduce how ESYNet implements the simulation engine.
 * [Event-driven Simulation](#Event-driven-Simulation)
-* [Event definition in ESYNet](#Event-definition-in-ESYNet)
+* [Event definition](#Event-definition)
 
 # Event-driven Simulation
 
@@ -14,7 +14,7 @@ The simulation engine continues the iteration until all the events in the event 
 
 The simulation time depends on the number of events. For example, if the NoC is not under heavy traffic, the simulation time can be very fast because there is not much event. On the other hand, the simulation accuracy depends on the fine-grain of event definitions.
 
-# Event definition in ESYNet
+# Event definition
 
 ESYNet defines five events, includes: [packet generation](#Packet-generation-event) (`EVG`), [router pipeline](#Router-pipeline) (`ROUTER`), [link transmission](Link-transmission-event) (`WIRE`), [credit transmission](Credit-transmission-event) (`CREDIT`) and [NI read](NI-read-event) (`NIREAD`).
 
