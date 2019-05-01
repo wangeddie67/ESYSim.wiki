@@ -30,7 +30,7 @@ The construction function inserts the first `ROUTER` event into the queue so tha
 
 | Related topics |
 | --- |
-| See also [Event trace] for more information about events used to record simulation, how to generate event trace.<br/> See also [Benchmark trace] for more information about how to generate benchmark trace. |
+| See also [Event trace]() for more information about events used to record simulation, how to generate event trace.<br/> See also [Benchmark trace]() for more information about how to generate benchmark trace. |
 
 # Event structure
 
