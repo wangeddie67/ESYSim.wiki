@@ -19,12 +19,22 @@ The simulation time depends on the number of events. For example, if the NoC is 
 # Event queue
 
 ESYNet provides `EsynetMessQueue` as the event queue. The class is defined in `esynet_mess_queue.h` and `esynet_mess_queue.cc`. `EsynetMessQueue` inherts from `multiset` so that it can automatically sort items within the queue. The overload operator function of `EsynetMessEvent` is defined in `esynet_mess_queue.cc`.
+```C++
+class EsynetMessQueue : public multiset< EsynetMessEvent >;
+```
 
 The construction function inserts the first `ROUTER` event into the queue so that the simulation can start.
 
 `EsynetMessQueue` provides two methods to insert events. `addMessage` should be provides the reference to an event and the event are inserted directly. `insertMsg` should be provides the necessary field and the event are created and inserted. 
+```C++
+void addMessage(const EsynetMessEvent & x) { m_mess_counter++; insert(x); }
+void insertMsg( int src, int dest, long long int sim_cycle, long packetSize, long int msgNo, long long addr, long vc );
+```
 
 `EsynetMessQueue` provides `simulator` to perform the simulation. All the events not later than `sim_cycle` (before and equal) are handled by the event queue. 
+```C++
+void simulator( long long int sim_cycle );
+```
 
 `EsynetMessQueue` calls the simulation component through a pointer to NoC `mp_sim_platform`. In another word, `EsynetMessQueue` only recoganizes one simulation component which contains the entire NoC. See also [Simulation platform]().
 
