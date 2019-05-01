@@ -1,9 +1,16 @@
-ESYNet utilizes event-driven simulation engine to perform cycle-accurate simulation. In this capter, we first introduce the conception of event-driven simulation. After that, we introduce how ESYNet implements the simulation engine.
+ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. In this chapter, we first introduce the conception of event-driven simulation. After that, we introduce how ESYNet implements the simulation engine.
 
 # Event-driven Simulation
 
-Event-driven simulator consists of simulaton engine and simulation components. Simulation engine 
+The event-driven simulator consists of a simulation engine and simulation components. Simulation engine drives the simulation process forward while simulation components store the status and do the operations. In ESYNet, simulation components contain the components in the NoC. 
 
-Event is a abstraction of simulation operation. During the simulation, simulator responses to a set of events. These events trigger the simulation components to do the operations to update the status and generate new events. For example, when a simulation component `A` gets a event `E1`, `A` calls function `A::eventHandler()` with `E` as input arguments to response the event. Function `eventHandler()` do the operations and update the status of `A`. This function also generates a event event `E2` to trigger next step of simulation.
+The kernel of the simulation engine is the event queue which stores in the event in the order of increasing time. The event is an abstraction of simulation operations. The time determines when the simulation engine should respond to the specified event. 
 
-The core of event-driven simulation engine is an event queue. The event queue
+During the simulation, the simulation engine takes out the first event in the event queue and calls suitable simulation components to respond to the event. Simulation components receive the event and change their status and generate new events if necessary. The new events are inserted back to the event queue. 
+
+The simulation engine continues the iteration until all the events in the event queue have been responded. Thus, if the event queue is empty, the simulation is finished. When the simulation starts, the first event should be inserted to the event queue so that the simulation can start.  If the event queue is empty, the simulation is finished. 
+
+The simulation time depends on the number of events. For example, if the NoC is not under heavy traffic, the simulation time can be very fast because there is not much event. On the other hand, the simulation accuracy depends on the fine-grain of event definitions.
+
+# Event definition in ESYNet
+
