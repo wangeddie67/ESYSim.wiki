@@ -16,7 +16,7 @@ The simulation time depends on the number of events. For example, if the NoC is 
 
 # Event definition in ESYNet
 
-ESYNet defines five events, includes: packet generation (EVG), router pipeline (ROUTER), link transmission (WIRE), credit transmission (CREDIT) and NI read (NIREAD).
+ESYNet defines five events, includes: packet generation (EVG), router pipeline (ROUTER), link transmission (WIRE), credit transmission (CREDIT) and NI read (NIREAD). These events are defined in `esynet_mess_event.h` and `esynet_mess_event.cc`.
 
 Each event should provide the following information:
 
