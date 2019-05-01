@@ -50,7 +50,6 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * esynet_interface.h	initial release	8 days ago
 * esynet_main.cc	initial release	8 days ago
 * [`esynet_mess_event.h/cc`: define the event structure.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-definition)
-* esynet_mess_event.h	initial release	8 days ago
 * esynet_mess_queue.cc	initial release	8 days ago
 * esynet_mess_queue.h	initial release	8 days ago
 * esynet_ni_unit.cc	initial release	8 days ago
