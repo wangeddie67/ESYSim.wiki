@@ -28,8 +28,9 @@ The construction function inserts the first `ROUTER` event into the queue so tha
 
 `EsynetMessQueue` calls the simulation component through a pointer to NoC `mp_sim_platform`. In another word, `EsynetMessQueue` only recoganizes one simulation component which contains the entire NoC. See also [Simulation platform]().
 
-| WARNING: be careful to baz the quux before initializing the retro encabulator! |
+| Related topics |
 | --- |
+| See also [Event trace] for more information about events used to record simulation, how to generate event trace.<br/> See also [Benchmark trace] for more information about how to generate benchmark trace. |
 
 # Event structure
 
