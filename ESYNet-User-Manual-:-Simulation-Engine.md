@@ -16,3 +16,20 @@ The simulation time depends on the number of events. For example, if the NoC is 
 
 # Event definition in ESYNet
 
+ESYNet defines five events, includes: packet generation (EVG), router pipeline (ROUTER), link transmission (WIRE), credit transmission (CREDIT) and NI read (NIREAD).
+
+Each event should provide the following information:
+
+| Fields | Data type | NOTE | EVG | ROUTER | WIRE | CREDIT | NIREAD |
+| ------ | --------- | ---- | --- | ------ | ---- | ------ | ------ |
+| `m_event_time` | `double` | Event time.                                  | Y | Y | Y | Y | Y |
+| `m_pipe_time`  | `double` | Pipeline time for different frequency field. |   | Y |   |   |   |
+| `m_mess_type`  | `long`   | Event type.                                  | Y | Y | Y | Y | Y |
+| `m_src_id`     | `long`   | Source id.                                   | Y |   | Y | Y | Y |
+| `m_src_pc`     | `long`   | Source physical channel.                     |   |   | Y | Y | Y |
+| `m_src_vc`     | `long`   | Source virtual channel.                      |   |   | Y | Y | Y |
+| `m_des_id`     | `long`   | Destination id.                              | Y |   | Y | Y | Y |
+| `m_des_pc`     | `long`   | Destination physical channel.                |   |   | Y | Y | Y |
+| `m_des_vc`     | `long`   | Destination virtual channel.                 |   |   | Y | Y | Y |
+| `m_flit`       | `EsynetFlit `   | One flit.                             | Y |   | Y | Y | Y |
+
