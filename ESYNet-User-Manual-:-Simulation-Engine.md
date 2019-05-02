@@ -3,6 +3,7 @@ ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate 
 * [Event queue](#Event-queue)
 * [Event structure](#Event-structure)
 * [Events in ESYNet](#Events-in-ESYNet)
+* [How to add new events](#How-to-add-new-events)
 
 # Event-driven Simulation
 
@@ -168,3 +169,12 @@ It should provides the following information.
 | `m_src_id `     | `long`   | The NI id.                 |
 
 The simulation engine calls the NI by `m_des_id` to respond `NIREAD` event. NI will eject one packet out from the eject queue. See also [NI pipeline]() for more information.
+
+# How to add new events
+
+It is suggest to add new events by following flow:
+* Add the new event in `EsynetMessEvent::EventType`. The id of new event should be lower than 10 because the codes larger than 20 are used by the events to record the simulation.
+* Add a static method in `EsynetMessEvent` to generate the new event. The static method assigns value to the necessary fields for the new event.
+* (Optional) add the print string in the friend function `EsynetMessEvent::operator<<`.
+* Add the event handler function in `EsynetFoundation`. The event handle function accepts the reference to the event.
+* Add the event handler function into the switch-case structure in `EsynetFoundation::eventHandler`.
