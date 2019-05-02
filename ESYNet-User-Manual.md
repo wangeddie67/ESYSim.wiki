@@ -2,7 +2,7 @@
 
 * [Overview](#Overview)
 * [Simulation Engine](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine)
-* Network platform
+* [Network Platform](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform)
 * Router
 * Network Interface
 * Fault Injection and Build-in Self-Test
