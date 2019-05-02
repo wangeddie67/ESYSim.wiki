@@ -49,8 +49,8 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * esynet_interface.cc	initial release	8 days ago
 * esynet_interface.h	initial release	8 days ago
 * esynet_main.cc	initial release	8 days ago
-* [`esynet_mess_event.h/cc`: event structure.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-structure)
-* [`esynet_mess_queue.h/cc`: event queue.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-queue)
+* [`esynet_mess_event.h/cc`: event structure.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Structure)
+* [`esynet_mess_queue.h/cc`: event queue.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Queue)
 * esynet_ni_unit.cc	initial release	8 days ago
 * esynet_ni_unit.h	initial release	8 days ago
 * esynet_packet_generator.cc	initial release	8 days ago
@@ -75,7 +75,7 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * esynet_routing_nonblock.cc	initial release	8 days ago
 * esynet_routing_rescuer.cc	initial release	8 days ago
 * esynet_routing_xy.cc	initial release	8 days ago
-* esynet_sim_base.h	initial release	8 days ago
+* [`esynet_sim_base.h`: base-class for simulation components](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Simulation-Components)
 * esynet_statistics.cc	initial release	8 days ago
 * esynet_statistics.h	initial release	8 days ago
 * esynetpath.lkcfg	initial release	8 days ago
