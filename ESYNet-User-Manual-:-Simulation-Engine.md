@@ -78,6 +78,8 @@ mp_sim_platform->clearEventQueue();
 ```
 Moreover, simulation components can be orgranized in a hierarchy way. The inner simulation components can be called by outer simulation components. The new event generates by the inner simulation components are inserted to the event vector of the outer simulation components. The event queue can get all new events from the event vector of outer simulation componnets.
 
+Simulation components (classes which inherit from `EsynetSimBaseUnit`) include [`EsynetFoundation`](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform).
+
 # Event Structure
 
 ESYNet defines five events, includes: [packet generation](#Packet-generation-event) (`EVG`), [router pipeline](#Router-pipeline) (`ROUTER`), [link transmission](Link-transmission-event) (`WIRE`), [credit transmission](Credit-transmission-event) (`CREDIT`) and [NI read](NI-read-event) (`NIREAD`).
