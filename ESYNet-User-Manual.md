@@ -6,7 +6,7 @@
 * Router
 * Network Interface
 * Fault Injection and Build-in Self-Test
-* Event Trace
+* [Event Trace](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Event-Trace)
 * Path calculator
 * Integration Interface
 
