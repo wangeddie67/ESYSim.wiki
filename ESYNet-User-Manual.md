@@ -43,8 +43,7 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * esynet_fault_unit.h	initial release	8 days ago
 * esynet_flit.cc	initial release	8 days ago
 * esynet_flit.h	initial release	8 days ago
-* esynet_foundation.cc	initial release	8 days ago
-* esynet_foundation.h	initial release	8 days ago
+* [`esynet_foundation.h/cc`: network platform.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform)
 * esynet_global.h	initial release	8 days ago
 * esynet_interface.cc	initial release	8 days ago
 * esynet_interface.h	initial release	8 days ago
@@ -75,9 +74,8 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * esynet_routing_nonblock.cc	initial release	8 days ago
 * esynet_routing_rescuer.cc	initial release	8 days ago
 * esynet_routing_xy.cc	initial release	8 days ago
-* [`esynet_sim_base.h`: base-class for simulation components](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Simulation-Components)
-* esynet_statistics.cc	initial release	8 days ago
-* esynet_statistics.h	initial release	8 days ago
+* [`esynet_sim_base.h`: base-class for simulation components.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Simulation-Components)
+* [`esynet_statistics.h/cc`: performance counters.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform#performance-counter)
 * esynetpath.lkcfg	initial release	8 days ago
 * paracfg.txt	initial release	8 days ago
 * run_inter.sh	initial release	8 days ago
