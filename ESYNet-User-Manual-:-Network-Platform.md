@@ -8,7 +8,9 @@ ESYNet provides `EsynetFoundation` for the network platform, which is defined an
 This chapter provides an introduction to the network platform.
 * [Configure Network Topology](#Configure-Network-Topology)
 * [Create Network Platform](#Create-Network-Platform)
+* [Event Handler](#Event-Handler)
 * [Performance Counter](#Performance-Counter)
+* [Information Propagation](#Information-Propagation)
 
 # Configure Network Topology
 
@@ -61,9 +63,26 @@ EsynetFoundation(EsyNetworkCfg * network_cfg, EsynetConfig * argument_cfg);
 
 `EsyNetworkCfg` can come from two sources because the network can be configured in two ways. If the network is configured by command line options, `EsyNetworkCfg` is built in `main` function. If the network is configured by network configuration file, `EsyNetworkCfg` can directly read and parse the network configuration file in XML format.
 
+# Event Handler
+
+`EsynetFoundation` is the only simulation component recoganized by the event queue. The event queue calls `EventHandler` method to handle the event. See [event queue](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Queue) for more information.
+```C++
+void eventHandler(double time, const EsynetMessEvent & mess);
+```
+
+`eventHandler` calls 5 methods to handle specified events. 
+* `receiveEvgMessage` handles `EVG` event. 
+* `receiveRouterMessage` handles `ROUTER` event. 
+* `receiveWireMessage` handles `WIRE` event. 
+* `receiveCreditMessage` handles `CREDIT` event. 
+* `receiveNiReadMessage` handles `NIREAD` event.
+See [events in ESYNet](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#events-in-esynet) for more information.
+
 # Performance Counter
 
 Esynet utilizes a hierarchy performance counter system. Each router and NI has its own performance counters, which are stored in `EsynetRouterStatistic` and `EsynetNIStatistic`. The variables are updated when routers and NIs handle events.
+
+Esynet also provides performance counter for the latency and through measure, which are stored in `EsynetFoundationStatistic`. The variables are update in `updateStatistic`.
 
 When the simulation finishes, the performance counters of routers and NIs are collected in `simulationResults` to get the performance counters of the whole entire NoC. `simulationResults` also prints the statistics result out.
 
@@ -114,4 +133,22 @@ if ( m_statistic.acceptMarkPacket() > 0 )
 
 The throughput and latency are most important satistics variables for NoC performance. Roughly, the throughput can be calculated by the number of ejected packets divides the simulation time, and the latency can be calculated by average the latency of all ejected packets. 
 
-However, to get accurate throughput and latency, not all the packets should be counter. During the warm-up phase when the simulation starts from an empty NoC
+However, to get accurate throughput and latency, not all the packets should be counted. Except the latency on the pathes (router pipeline and link delay), the latency and throughput strongly depends on the congestion introduced by the on-the-fly packets. During a simulation, the amount of on-the-fly packets can be divided into 3 phases. The first phase is called warm-up phase, during which the packets in the NoC accumlate because more and more packets are injected into the network but most of them have not received the destination. The second phase is called stable phase, during which the amount of packets in the NoC fluctuates. During the stable phase, the number of injected packets and the number of ejected packets flow the same tend. The last phase is called retired phase which occurs after all the packets have been injected. During retired phase, packets are ejected from the network and no packet is injected. The number of on-the-fly packets drops.
+
+Therefore, the latency measured in the warmup phase and the retired phase is lower than the latency measured in the stable phase because the latency introduced by congestion is lower. The measurement should only work on the stable phase. ESYNet provides several options to control the measurement.
+* `-injected_packet <int>`. This option specifies the total number of injected packets. Simulations stop generating packets after reaching the number. Simulations finish after all these packets have been ejected.
+* `-warmup_packet <int>`. This option specifies the number of packets should be ignored in warming phase. 
+* `-latency_measure_packet <int>`. This option specifies the number of packets for latency measurement. If value is -1, all the packets after warm-up phase are counted.
+* `-throughput_measure_packet <int>`. This option specifies the number of packets for throughput measurement. If value is -1, all the packets after warm-up phase are counted.
+
+After the simulation starts, simulation enters warm-up phase at first. Then, simulation platform counters injected packets. If the number of injected packets is higher than or equal to `-warmup_packet`, measurement starts. 
+
+For latency, simulation platform marks as many packets as `-latency_measure_packet` when these packets are injected into the network. The latency of these packets are used to calculate average latency. The mark packets are selected when they inject into the network but not when they eject from the network so that the sample can be average among all the traffic. 
+
+For throughput, simulation platform counts the ejected packets. If the number of ejected packets is higher than or equal to `-throughput_measure_packet`, measurement finishes. The duration of the measurement and the number of packets ejected is recorded to calculate throughput.
+
+# Information Propagation
+
+Because `EsynetFoundation` is the only simulation components which can access all the routers and NIs free, `EsynetFoundation` provides `informationPropagate` methods to exchange informations between routers and NIs. For example, `informationPropagate` propagates faulty status of one router to its neighbors so that the fault-tolerant routing algorithm can turn the packets around the faulty router. 
+
+It would be very convenient if the simulation platform provides global variables to access routers and NIs so that one router can directly transmit information to another router. However, the convinence in programming hides the cost in hardware. Morevoer, the information propagation in NoC is expensive. Information propagation method needs the designer to transmit the information explicitly, which can highlight the cost of information transmission to the designer. 
