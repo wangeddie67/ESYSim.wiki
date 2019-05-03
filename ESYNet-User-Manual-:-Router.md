@@ -12,7 +12,7 @@ This chapter introduces the router architecture in ESYNet.
 
 # Arbiters
 
-Arbiters are implemented in the routers for virtual channel allocation and switch arbitration. There are several popular arbiters. See `Pinciple and Pratice of Interconnection Networks` for defail introduction.
+Arbiters are implemented in the routers for virtual channel allocation and switch arbitration. There are several popular arbiters. See `Principles and Practices of Interconection Networks` for defail introduction.
 
 ESYNet provides `EsynetArbiter` to implement an arbiter, which is declared and implemented in `esynet_arbiter.h` and `esynet_arbiter.cc`. Each instance of `EsynetArbiter` corresponding to an abiter. 
 
@@ -42,4 +42,43 @@ void setRequest( const VCType & a );
 VCType grantVc();
 ```
 
-## 
+## Random arbiter
+
+Random arbiter chooses one request randomly. The choose is made by random generator `EsynetSRGenFlatLong`. Random arbiter does not store any status. `grant` clears all request signals.
+
+If there is no valid request signal, `grant` return `-1`.
+
+## Round-Robin arbiter
+
+Round-Robin arbiter loops all the request signals in a certain order until a valid request signal. For the next time, it loops from the grant signal for last time. In this way, all the request signals have their chance to be assigned highest priority. The fairness of Round-Robin arbiter is weaker than matrix arbiter, but it sill be reasonable acceptable. Moverover, Round-robin arbiter is simpler.
+
+`EsynetArbiter` needs to store the last grant signal in `m_state_vector`. `m_state_vector` is a 1-d vector of boolean for Round-Robin arbiter. The item for last grant signal is set by `True`. 
+
+`grant` function loops all the request signals from the last grant signal stored in `m_state_vector`. The first valid request signal is assigned as grant signal. If there is no valid request signal, `grant` return `-1`. 
+
+## Matrix arbiter
+
+Matrix arbiter is named after the matrix array of D-FF to store the arbiter register. The D-FF in row `i` and column `j` indicates that request `i` takes priority over request `j`. The main idea behinds the allgorithm is that the last granted signals should be assigned to the lowest priority while the priority of other request signals keep the same. The details and example of matrix arbiter can be found in `Principles and Practices of Interconection Networks`. 
+
+`EsynetArbiter` needs to store the D-FF in matrix array in `m_state_vector`. `m_state_vector` is a 2-d vector of boolean for Matrix arbiter. `m_state_matrix[i][j]` indicates the D-FF in row `i` and column `j`. 
+
+`grant` function loops all the request signals to find the grant signals meet following condition: no valid request signal has higher priority over the grant signal. In other word, if the grant signal is `a`, `m_state_matrix[i][a]` for valid request `i` must be all `False`. If no request signal meets such a condition, `grant` funcion returns -1.
+
+After found the grant signals, `grant` function updates D-FF. `grant` function clear all the D-FF in the same row as the grant signals and set the D-FF in the same column as the grant signals. In this way, the priority of the grant signal drops the lowest. 
+
+Except the advantage in fairness, matrix arbiter is very convenient to adjust the proprity of one request signals temporarily. `EsynetArbiter` provides following function to assign highest or lowest priority to a port by changing the value of D-FF. 
+```C++
+void setHighestPriority( int port );
+void setHighestPriority( const VCType & port );
+void setLowestPriority( int port );
+void setLowestPriority( const VCType & port );
+```
+
+## How to added one new kind of arbiter
+
+It is suggest to follow such flow to add one new kind of arbiter:
+* Add one code in `EsynetArbiter::ArbiterType` for the new kind of arbiter.
+* Design a way to store the arbiter status. Add code in construction function to create the status registers.
+* (Options) Add functions to change the status registers. For example, priority adjust functions for matrix arbiters.
+* Most important, add code in `grant` function to make the decision and update the status register.
+
