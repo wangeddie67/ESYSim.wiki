@@ -1,6 +1,6 @@
 Welcome to the ESYSim wiki!
 
-| **NOTE**: This user manual explains the design idea behind the code as well as how to add personal design into the simulator. Please check doxygen file for detail documents for the code. |
+| NOTE: This user manual explains the design idea behind the code. Please check doxygen documents for details about the code. |
 |---|
 
 # Components
