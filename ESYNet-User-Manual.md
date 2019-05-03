@@ -29,12 +29,10 @@ ESYNet integrates Orion 2.0 as the power model. It records the event of link tra
 ESYNet provides detail event trace for simulation replay and trace analysis. VisualNoC can replay the entire simulation process, including the movement of packets, the status of buffers, the requirement and grant of arbitrations, and so on. Moreover, ESYNet can also connect with VisualNoC on-time to display the NoC status synchronized with the simulation. 
 
 ## File list
-*.kdev4	initial release	8 days ago
 * orion_power_beta_mar2003
 * Makefile	initial release	8 days ago
 * esynet.lkcfg	initial release	8 days ago
 * [`esynet_arbiter.h/cc`: arbiters.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Router#arbiters)
-* esynet_arbiter.h	initial release	8 days ago
 * esynet_config.cc	initial release	8 days ago
 * esynet_config.h	initial release	8 days ago
 * esynet_ecc_unit.cc	initial release	8 days ago
