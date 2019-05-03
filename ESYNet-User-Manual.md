@@ -33,7 +33,7 @@ ESYNet provides detail event trace for simulation replay and trace analysis. Vis
 * orion_power_beta_mar2003
 * Makefile	initial release	8 days ago
 * esynet.lkcfg	initial release	8 days ago
-* esynet_arbiter.cc	initial release	8 days ago
+* [`esynet_arbiter.h/cc`: arbiters.](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Router#arbiters)
 * esynet_arbiter.h	initial release	8 days ago
 * esynet_config.cc	initial release	8 days ago
 * esynet_config.h	initial release	8 days ago
