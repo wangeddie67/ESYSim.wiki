@@ -12,7 +12,7 @@ This chapter introduces the router architecture in ESYNet.
 
 # Arbiters
 
-Arbiters are implemented in the routers for virtual channel allocation and switch arbitration. There are several popular arbiters. See `Principles and Practices of Interconection Networks` for defail introduction.
+Arbiters are implemented in the routers for virtual channel allocation and switch arbitration. There are several popular arbiters. See *"Principles and Practices of Interconection Networks"* for defail introduction.
 
 ESYNet provides `EsynetArbiter` to implement an arbiter, which is declared and implemented in `esynet_arbiter.h` and `esynet_arbiter.cc`. Each instance of `EsynetArbiter` corresponding to an abiter. 
 
@@ -58,7 +58,7 @@ Round-Robin arbiter loops all the request signals in a certain order until a val
 
 ## Matrix arbiter
 
-Matrix arbiter is named after the matrix array of D-FF to store the arbiter register. The D-FF in row `i` and column `j` indicates that request `i` takes priority over request `j`. The main idea behinds the allgorithm is that the last granted signals should be assigned to the lowest priority while the priority of other request signals keep the same. The details and example of matrix arbiter can be found in `Principles and Practices of Interconection Networks`. 
+Matrix arbiter is named after the matrix array of D-FF to store the arbiter register. The D-FF in row `i` and column `j` indicates that request `i` takes priority over request `j`. The main idea behinds the allgorithm is that the last granted signals should be assigned to the lowest priority while the priority of other request signals keep the same. The details and example of matrix arbiter can be found in *"Principles and Practices of Interconection Networks"*. 
 
 `EsynetArbiter` needs to store the D-FF in matrix array in `m_state_vector`. `m_state_vector` is a 2-d vector of boolean for Matrix arbiter. `m_state_matrix[i][j]` indicates the D-FF in row `i` and column `j`. 
 
