@@ -1,5 +1,8 @@
 Welcome to the ESYSim wiki!
 
+|---|
+| **NOTE**: This user manual explains the design idea behind the code as well as how to add personal design into the simulator. Please check doxygen file for detail documents for the code. |
+
 # Components
 
 ESYSim is a tool collection for many-core system simulation. It contains:
