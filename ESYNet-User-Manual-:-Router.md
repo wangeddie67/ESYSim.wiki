@@ -1,7 +1,7 @@
 This chapter introduces the router architecture in ESYNet.
 * [Router Architecture](#Router-Architecture)
 * [Router Pipeline](#Router-Pipeline)
-* [Routing Algorithm](#Routing Algorithm)
+* [Routing Algorithm](#Routing-Algorithm)
 * [Arbiters](#Arbiters)
 
 # Router Architecture
@@ -9,6 +9,11 @@ This chapter introduces the router architecture in ESYNet.
 # Router Pipeline
 
 # Routing Algorithm
+
+All routing algorithm functions should be member of `EsynetRouter` and follow the same definition
+```C++
+
+```
 
 # Arbiters
 
