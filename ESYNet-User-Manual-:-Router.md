@@ -56,6 +56,15 @@ Round-Robin arbiter loops all the request signals in a certain order until a val
 
 `grant` function loops all the request signals from the last grant signal stored in `m_state_vector`. The first valid request signal is assigned as grant signal. If there is no valid request signal, `grant` return `-1`. 
 
+`EsynetArbiter` provides following functions to assign highest or lowest priority to a port by changing the value of D-FF. It is very critical that the assigned priority only valid for next arbitration because the next signal to the granted request signals must be assigned with highest priority. Thus, the user-defined priority should be set again after each arbitration.
+```C++
+void setHighestPriority( int port );
+void setHighestPriority( const VCType & port );
+void setLowestPriority( int port );
+void setLowestPriority( const VCType & port );
+```
+If one signal is set with highest priority, the loop for next arbitration starts from the special signal; if one signal is set with lowest priority, the loop for next arbitration starts from the next signal to the special signal.
+
 ## Matrix arbiter
 
 Matrix arbiter is named after the matrix array of D-FF to store the arbiter register. The D-FF in row `i` and column `j` indicates that request `i` takes priority over request `j`. The main idea behinds the allgorithm is that the last granted signals should be assigned to the lowest priority while the priority of other request signals keep the same. The details and example of matrix arbiter can be found in *"Principles and Practices of Interconection Networks"*. 
@@ -66,7 +75,7 @@ Matrix arbiter is named after the matrix array of D-FF to store the arbiter regi
 
 After found the grant signals, `grant` function updates D-FF. `grant` function clear all the D-FF in the same row as the grant signals and set the D-FF in the same column as the grant signals. In this way, the priority of the grant signal drops the lowest. 
 
-Except the advantage in fairness, matrix arbiter is very convenient to adjust the proprity of one request signals temporarily. `EsynetArbiter` provides following function to assign highest or lowest priority to a port by changing the value of D-FF. 
+`EsynetArbiter` provides following functions to assign highest or lowest priority to a port by changing the value of D-FF. It is very critical that the assigned priority only valid for next arbitration because after arbitration, the granted request signals must be assigned with lowest priority. Thus, the user-defined priority should be set again after each arbitration.
 ```C++
 void setHighestPriority( int port );
 void setHighestPriority( const VCType & port );
