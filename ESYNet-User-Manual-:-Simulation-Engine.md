@@ -105,16 +105,13 @@ It should provides the following information.
 | `m_src_id`     | `long`   | Source router id.                 |
 | `m_des_id`     | `long`   | Destination router id.            |
 | `m_flit`       | `EsynetFlit ` | The head flit of new packet. |
-| `m_flit.m_flit_id` | `long` | Packet id. |
-| `m_flit.m_flit_size` | `long` | Packet size in flit. |
-| `m_flit.m_flit_type` | `FlitType ` | `EsynetFlit::FLIT_HEAD`. |
-| `m_flit.m_sor_addr` | `long` | Source router id. |
-| `m_flit.m_des_addr` | `long` | Destination router id. |
-| `m_flit.m_des_addr` | `long` | Destination router id. |
-| `m_flit.m_flit_flag` | `long` | Flit flags. Set `FLIT_ACK` if the packet is acknowledge packet. |
+| `m_flit.m_id` | `long` | Packet id. |
+| `m_flit.m_pac_size` | `long` | Packet size in flit. |
+| `m_flit.m_type` | `FlitType ` | `EsynetFlit::FLIT_HEAD`. |
+| `m_flit.m_src` | `long` | Source router id. |
+| `m_flit.m_des` | `long` | Destination router id. |
+| `m_flit.m_flag` | `uint16_t` | Flit flags. Set `FLIT_ACK` if the packet is acknowledge packet. |
 | `m_flit.m_flit_start_time` | `double` | The injection time of the packet. |
-| `m_flit.m_e2e_start_time` | `double` | The end-to-end injection time of the packet. If the packet is an ACK packet, the end-to-end injection time is the injection time of the first packet; if the packet is retransmission packet, the end-to-end injection time should be the injection time of the first-time transmission. |
-| `m_flit.m_ack_packet` | `long` | The id of the normal packet if this packet is a ACK packet. |
 
 `EsynetFoundation` provides `receiveEvgMessage` method to handle `EVG` event. The network platform calls the NI connected to the router specified by `m_des_id` to respond `EVG` event. NI generate all the flits for the packets and stores flits in the injection queue. See also [Traffic generation]() for more information.
 
@@ -189,7 +186,7 @@ It should provides the following information.
 | `m_des_id`     | `long`   | Destination router.            |
 | `m_des_pc`     | `long`   | Output physical port of destination router. |
 | `m_des_vc`     | `long`   | Output virtual channel of destination router. |
-| `m_flit.m_flit_id`       | `long` | Credit value. |
+| `m_flit.m_id`       | `long` | Credit value. |
 
 `EsynetFoundation` provides `receiveCreditMessage` method to handle `CREDIT` event. The network platform calls the router or NI specified by `m_des_id` to respond `CREDIT` event. See also [flow control] for more information.
 
