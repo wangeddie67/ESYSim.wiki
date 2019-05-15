@@ -6,7 +6,17 @@ This chapter introduces the router architecture in ESYNet.
 
 # Router Architecture
 
-# Router Pipeline
+ESYSim implies tranditional and flexible router architecture. The features include:
+
+ESYSim implies traditional 5-stage pipeline: routing calculation (RC), virtual channel allocation (VA), switch arbitration (SA), flit traversal (FT) and link traverasl (LT).                                                                                                                                                                                 
+
+## How to modify the pipeline
+
+The pipeline is defined in `EsynetRouter::routerSimPipeline`. This function calls the function for each stage. By default, the functions are called in the reversal order, LT/FT/SA/VA/RC. Thus, it needs 5 cycles for the head flit of one packet to pass through the router. 
+
+This is a basic skill to simulate pipeline. The hardware of each stage can be described as below: Combination logics with inputs from one group of registers and store the outputs of the combination logics to another groups of registers. In software module, hardware registers are replaced by variables and combination logics are replaced by functions. However, variables do not have the function to seperate inputs and outputs as real registers. The outputs of real registers do not change until clock edges but the variables are changed immediately. The later stage is simualted earilar so that the later stage can operate based on the result from previous cycle because the variables has not change. Meanwhile, function can store the output to the variables directly because the later stage has finished.
+
+If user wants to modify the pipeline by merging several stages together, user can adjust the pipeline by reordering the functions. For example, for the simple one-stage router, RC/VA/SA/FT are merged into one stage. To build one-stage router, LT is called first, then RC/VA/SA/FT are called in the orignial order so that flit can pass through these four stages in one cycle.
 
 # Routing Algorithm
 
