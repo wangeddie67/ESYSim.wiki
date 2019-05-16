@@ -23,3 +23,23 @@ ESYNet provides `EsynetPacketGenerator` to generate packets according to select 
 
 `EsynetPacketGenerator` is not a simulation components. So, `EsynetPacketGenerator::generatePacket` returns the list of injected packet rather than injects them into the event queue.
 
+# Input Benchmark Trace
+
+`EsynetPacketGenerator` can generate packets according to benchmark trace. Benchmark trace records the source router, destination router and size of the packets in the order of injecion time. 
+
+As all the trace in ESYSim, benchmark trace can be in text format as well as binary format. `EsyDataFileIStream< EsyDataItemBenchmark >` can parse the benchmark trace file (See also [Trace file interface]). Each record in benchmark trace has following fields:
+
+| Field | Type  | Note  |
+| ----- | ----- | ----- |
+| `m_time` | `double` | Injection time in cycle. The time when packets are injected into NI. |
+| `m_src` | `short` | Source router address. |
+| `m_dst` | `short` | Destiniation router address. |
+| `m_size` | `short` | Packet size in flit. |
+
+The function of input benchmark trace is enabled if `-input_trace_enable` appears if `-traffic_injection_disable` does not appears. The benchmark file is specified by option `-input_trace_file_name`. It is not necessary to provide file extension name because configuration will add the file extension name. The benchmark trace file is in binary format by default. The file is in text format if `-input_trace_file_text_enable` appears. `-input_trace_buffer_size` specifies the buffer size for the benchmark trace to reduce the file syscall and increase the execution time.
+
+Becnhmark trace can drive several simulation with exactly same traffic to avoid the effect of random number. However, in most cases, `EsynetPacketGenerator` can generate same packets in the same order if PIR and packet size have not changed. Also, benchmark trace can record the traffic of real application, e.g. PARSEC benchmarks, so that the simulation can be close to the real situation. Moreover, benchmark trace of real application can have variation in time-domain. For example, the packet injection rate can be higher in some period than other period. At last, benchmark trace can be used generate special traffic for special case. For example, add high traffic stream on specified paths to create deadlock. 
+
+# Output Benchmark Trace
+
+`EsynetEventQueeu` can generate the benchmark trace for other simulation. 
