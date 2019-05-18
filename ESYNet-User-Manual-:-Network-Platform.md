@@ -52,8 +52,8 @@ The major feature of network configuration file lies that network configuration 
 
 `EsynetFoundation` provides to list to store the simulation components of Routers and NIs. Network foundation does not provide simulation components for links because the link has been abstracted to the `WIRE` event. The status of links are stored in the connected output ports.
 ```C++
-vector< EsynetRouter > m_router_list;
-vector< EsynetNI > m_ni_list;
+std::vector< EsynetRouter > m_router_list;
+std::vector< EsynetNI > m_ni_list;
 ```
 
 The routers and NI is build in the construction function of `EsynetFoundation`. The topology is specified by [`EsyNetworkCfg`]().
