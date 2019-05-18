@@ -106,3 +106,8 @@ It is suggest to follow such flow to add one new kind of arbiter:
 * (Options) Add functions to change the status registers. For example, priority adjust functions for matrix arbiters.
 * Most important, add code in `grant` function to make the decision and update the status register.
 
+# Power model
+
+ESYNet integrates Orion 2.0 to calculate the power of routers. The source code of Orion is provided in folder `orion_power_beta_mar2003`. The power model is also event-driven. When special events occur, power model records the event once and accumlate the energy consumption. For example, when the router receives one flit, the power model accumlates the energy consumption by writting buffer. When the flit request output port, the power model accumlates the energy comsumption to arbitrate once.
+
+`EsynetRouterPower` provides the interface to Orion 2.0 power model and also store the energy consumption of the router. 
