@@ -5,7 +5,7 @@ Option `-h` or `-help` prints optional list.
 
 Option `-xml` prints argument XML file used by VisualNoC. 
 ```sh
--xml <file path> -xmlexec <command for executing> -xmlcomp <command for compiling> -xmlname <name of this tool>
+-xml <file_path> -xmlexec <executing_command> -xmlcomp <compiling_command> -xmlname <tool_name>
 ```
 
 The options of ESYNet can be categorized into several group as follow.
@@ -18,7 +18,7 @@ interface.
 
 ```sh
 -topology [Switch|Ring|2DMesh|2DTorus|DiaMesh|DiaTorus] 
--network_size <integar list>
+-network_size <integar_list>
 -phy_number <integar>
 -vc_number <integar>
 -in_buffer_size <integar>
@@ -26,14 +26,14 @@ interface.
 -data_path_width <integar>
 -link_length <double>
 -routing_alg [SingleRing|DoubleRing|XY|TXY|DyXY|Table|DiaMesh|DiaTorus]
--routing_table <file path with extension>
+-routing_table <file_path_with_extension>
 -arbiter [Random|RR|Matrix]
 -switch [Wormhole|Ring]
 -ni_buffer_size <integar>
 -ni_read_ready <integar>
 -network_cfg_file_enable
 -network_cfg_out_file_enable
--network_cfg_file_name <file path without extension>
+-network_cfg_file_name <file_path_without_extension>
 ```
 
 Option `-topology` specifies network topology. `DiaMesh` and `DiaTorus` mean 
@@ -135,14 +135,14 @@ and so on.
 -input_trace_enable
 -input_trace_file_text_enable
 -input_trace_buffer_size <integar>
--input_trace_file_name <file path without extension>
+-input_trace_file_name <file_path_without_extension>
 -traffic_rule [TP_UNIFORM|TP_TRANSPOSE1|TP_TRANSPOSE2|TP_BITREVERSAL|TP_BUTTERFLY|TP_SHUFFLE]
--traffic_pir <double range (0,1)>
+-traffic_pir <double_range_(0,1)>
 -packet_size <integar>
 -output_trace_enable
 -output_trace_file_text_enable
 -output_trace_buffer_size <integar>
--output_trace_file_name <file path without extension>
+-output_trace_file_name <file_path_without_extension>
 ```
 
 Option `-traffic_injection_disable` means traffic generator is disabled. No 
@@ -200,7 +200,7 @@ event trace file.
 -event_trace_enable
 -event_trace_file_text_enable
 -event_trace_buffer_size <integar>
--event_trace_file_name <file path without extension>
+-event_trace_file_name <file_path_without_extension>
 -event_trace_cout_enable
 ```
 
