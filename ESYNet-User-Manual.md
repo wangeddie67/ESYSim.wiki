@@ -67,4 +67,4 @@ Doxygen is necessary to generate the implement document. Run following command i
 mkdir -p docs
 doxygen doxygen_esynet
 ```
-Generated document can be found in `docs/esynet`. Open `docs/esynet/html/index.html` to view the document in web viewer.
+Generated document can be found in `docs/esynet`. Open `docs/esynet/html/index.html` to in webviewer view the document.
