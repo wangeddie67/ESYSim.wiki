@@ -1,8 +1,8 @@
 ESYNet defines the options list based on `EsyArgumentList`. The default options are as follow:
 
-Option `-h` or `-help` prints optional list.
+- Option `-h` or `-help` prints optional list.
 
-Option `-xml` prints argument XML file used by VisualNoC. 
+- Option `-xml` prints argument XML file used by VisualNoC. 
 ```sh
 -xml <file_path> -xmlexec <executing_command> -xmlcomp <compiling_command> -xmlname <tool_name>
 ```
