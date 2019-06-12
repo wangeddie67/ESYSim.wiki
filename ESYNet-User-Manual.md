@@ -33,7 +33,7 @@ ESYNet provides many options so that ESYNet can be used to simulate a wide of si
 
 - **Event trace**. ESYNet can record the simulation procedure into an event trace file, which can be used by VisualNoC to replay the simulation. Also, ESYNet support on-line simulation replay.
 
-### Install and Compile
+## Install and Compile
 
 Download the code from GitHub. One way is to download the full package of ESYSim project and check out to `esynet` branch.
 
