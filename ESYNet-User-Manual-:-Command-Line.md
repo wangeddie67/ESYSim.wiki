@@ -70,6 +70,8 @@ Mesh topology only. `TXY` are valid for 2D Torus topology only. `DiaMesh` and
 
 - Option `-network_cfg_file_name` specifies the input or output network configuration file.
 
+See [Network Generator](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Generator) for details.
+
 ## Simulation Control Options
 
 These options are used to control the simulation procedure. 
@@ -98,6 +100,8 @@ These options are used to control the simulation procedure.
 
 - Option `-sim_length` specifies the simulation length, in cycle.
 
+See [Simulation Control](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Control) for details.
+
 ## Traffic Injection Options
 
 These options are used to specify the injected traffic during the simulation. 
@@ -118,46 +122,31 @@ The necessary options include the traffic pattern and the packet injection rate.
 -output_trace_file_name <file_path_without_extension>
 ```
 
-- Option `-traffic_injection_disable` means traffic generator is disabled. No 
-packet is injected into the network by traffic generator. If 
-`-traffic_injection_disable` appears, other options does not work except 
-the options to generate benchmark trace file (`-output_trace_enable`, 
-`-output_trace_file_text_enable`, `-output_trace_buffer_size`, and
-`-output_trace_file_name`).
+- Option `-traffic_injection_disable` means traffic generator is disabled. No packet is injected into the network by traffic generator. If `-traffic_injection_disable` appears, other options does not work except the options to generate benchmark trace file (`-output_trace_enable`, `-output_trace_file_text_enable`, `-output_trace_buffer_size`, and `-output_trace_file_name`).
 
-- Option `-input_trace_enable` means traffic generator injects packets according 
-to a benchmark trace file, which records the time, source and destination of 
-each packets. If `-input_trace_enable` appears, option `-traffic_rule`, 
-`-traffic_pir`, and `-packet_size` do not work. Otherwise, Option 
-`-input_trace_file_text_enable`, `-input_trace_buffer_size`, and 
-`-input_trace_file_name` do not work.
+- Option `-input_trace_enable` means traffic generator injects packets according to a benchmark trace file, which records the time, source and destination of each packets. If `-input_trace_enable` appears, option `-traffic_rule`, `-traffic_pir`, and `-packet_size` do not work. Otherwise, Option `-input_trace_file_text_enable`, `-input_trace_buffer_size`, and `-input_trace_file_name` do not work.
 
-- Option `-input_trace_file_text_enable` means the input benchmark trace file is 
-text format.
+- Option `-input_trace_file_text_enable` means the input benchmark trace file is text format.
 
-- Option `-input_trace_buffer_size` specifies the size of input stream buffer to 
-input benchmark trace file.
+- Option `-input_trace_buffer_size` specifies the size of input stream buffer to input benchmark trace file.
 
-- Option `-input_trace_file_name` specifies the path of input benchmark trace 
-file. File extension should not appear.
+- Option `-input_trace_file_name` specifies the path of input benchmark trace file. File extension should not appear.
 
-- Option `-traffic_rule` specifies the traffic profiles to generate packets. 
-Traffic profiles specify the relationship between destination and source 
-address.
+- Option `-traffic_rule` specifies the traffic profiles to generate packets. Traffic profiles specify the relationship between destination and source address.
 
-- Option `-traffic_pir` specifies the packet injection rate (PIR) to generate packets. The unit of PIR is packet/cycle/NI. The valid value ranges from 0.0 to 
-1.0, which means one NI can inject at most 1 packets at one cycle.
+- Option `-traffic_pir` specifies the packet injection rate (PIR) to generate packets. The unit of PIR is packet/cycle/NI. The valid value ranges from 0.0 to 1.0, which means one NI can inject at most 1 packets at one cycle.
 
 - Option `-packet_size` specifies the size of flit in packet injection rate. 
 
-- Option `-output_trace_enable` means the simulator records all packets into a 
-benchmark trace file. It is only possible if the traffic generator injects according to the traffic profile and packet injection rate.
+- Option `-output_trace_enable` means the simulator records all packets into a benchmark trace file. It is only possible if the traffic generator injects according to the traffic profile and packet injection rate.
 
 - Option `-output_trace_file_text_enable` means the output stream prints the benchmark trace into a text-format file as well a binary-format file.
 
 - Option `-output_trace_buffer_size` specifies the size of the output stream buffer to output benchmark trace file.
 
 - Option `-output_trace_file_name` specifies the path of output benchmark trace file. The file extension should not appear.
+
+See [Traffic Generator](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Traffic-Generator) for details.
 
 ## Event Trace Options
 
@@ -178,3 +167,5 @@ These options are used to specify the event trace file and the output stream to 
 - Option `-output_trace_buffer_size` specifies the size of the output stream buffer to output event trace file.
 
 - Option `-output_trace_file_name` specifies the path of output event trace file. The file extension should not appear.
+
+See [Event Trace](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Event-Trace) for details.
