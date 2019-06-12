@@ -1,5 +1,3 @@
-# Command Line
-
 ESYNet defines the option list based on `EsyArgumentList`. The default options 
 are as follow:
 
