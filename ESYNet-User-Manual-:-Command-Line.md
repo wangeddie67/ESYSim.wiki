@@ -49,10 +49,7 @@ These options are used to specify the topology, routing algorithm, and switch me
 
 - Option `-link_length` specifies the physical length of the link between routers, in um.
 
-- Option `-routing_alg` specifies the routing algorithm. `SingleRing` and 
-`DoubleRing` are valid for Ring topology only. `XY` and `DyXY` are valid for 2D 
-Mesh topology only. `TXY` are valid for 2D Torus topology only. `DiaMesh` and 
-`DiaTorus` are valid for dimension cube topology only. `Table` enables the table-based routing algorithm.
+- Option `-routing_alg` specifies the routing algorithm. `SingleRing` and `DoubleRing` are valid for Ring topology only. `XY` and `DyXY` are valid for 2D Mesh topology only. `TXY` are valid for 2D Torus topology only. `DiaMesh` and `DiaTorus` are valid for dimension cube topology only. `Table` enables the table-based routing algorithm.
 
 - Option `-routing_table` specifies the routing table file used for table-based routing algorithm.
 
@@ -104,8 +101,7 @@ See [Simulation Control](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-
 
 ## Traffic Injection Options
 
-These options are used to specify the injected traffic during the simulation. 
-The necessary options include the traffic pattern and the packet injection rate.
+These options are used to specify the injected traffic during the simulation. The necessary options include the traffic pattern and the packet injection rate.
 
 ```sh
 -traffic_injection_disable
