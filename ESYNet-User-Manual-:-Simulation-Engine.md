@@ -1,218 +1,139 @@
-ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. In this chapter, we first introduce the conception of event-driven simulation. After that, we introduce how ESYNet implements the simulation engine.
-* [Event-driven Simulation](#Event-driven-Simulation)
-* [Event Queue](#Event-Queue)
-* [Simulation Components](#Simulation-Components)
-* [Event Structure](#Event-Structure)
-* [Events in ESYNet](#Events-in-ESYNet)
-* [How to Add New Events](#How-to-Add-New-Events)
+ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. 
 
 # Event-driven Simulation
 
-The event-driven simulator consists of a simulation engine and simulation components. Simulation engine drives the simulation process forward while simulation components store the status and do the operations. In ESYNet, simulation components contain the components in the NoC. 
+The event-driven simulator consists of a simulation engine and simulation components. Simulation engine drives the simulation process forward while simulation components store the status and do the operations. In ESYNet, simulation components include routers and network interfaces.
 
-The kernel of the simulation engine is the event queue which stores in the event in the order of increasing time. The event is an abstraction of simulation operations. The time determines when the simulation engine should respond to the specified event. 
+The kernel of the simulation engine is the event queue which stores the events in the order of increasing time. The event is an abstraction of simulation operations. The time determines when the simulation engine should respond to the specified event.
 
-During the simulation, the simulation engine takes out the first event in the event queue and calls suitable simulation components to respond to the event. Simulation components receive the event and change their status and generate new events if necessary. The new events are inserted back to the event queue. 
+During the simulation, the simulation engine takes out the first event in the event queue and calls corresponding simulation components to respond to the event. Simulation components receive the event and perform the correct function. After that, simulation components generate new events if necessary. The new events are inserted back to the event queue.
 
-The simulation engine continues the iteration until all the events in the event queue have been responded. Thus, if the event queue is empty, the simulation is finished. When the simulation starts, the first event should be inserted to the event queue so that the simulation can start.  If the event queue is empty, the simulation is finished. 
+The simulation engine continues the iteration until all the events in the event queue have been responded. Thus, if the event queue is empty, the simulation is finished. When the simulation starts, the first event should be inserted to the event queue so that the simulation can start. The simulation stops if the event queue is empty.
 
 The simulation time depends on the number of events. For example, if the NoC is not under heavy traffic, the simulation time can be very fast because there is not much event. On the other hand, the simulation accuracy depends on the fine-grain of event definitions.
 
-# Event Queue
+ESYNet provides `EsynetEventQueue` as the event queue. Event queue inherits from STL `multiset` so that it can automatically sort items within the event queue. The key is the time when to pop the event from the queue. 
 
-ESYNet provides `EsynetEventQueue` as the event queue. The class is defined in `esynet_mess_queue.h` and `esynet_mess_queue.cc`. `EsynetEventQueue` inherts from `multiset` from STL library so that it can automatically sort items within the queue. The overload operator function of `EsynetEvent` is defined in `esynet_mess_queue.cc`.
-```C++
-class EsynetEventQueue : public multiset< EsynetEvent >;
-```
+ESYNet provides `EsynetSimBaseUnit` as the base-class for simulation components. The simulation components must inherit from `EsynetSimBaseUnit`. Otherwise, they cannot be called by the event queue. Currently, ESYNet provides three simulation components:
+- `EsynetFoundation`: Network platform, includes all routers and NIs.
+- `EsynetRouter`: Router structure.
+- `EsynetNI`: NI structure.
 
-The construction function inserts the first `ROUTER` event into the queue so that the simulation can start.
+During the simulation, `EsynetEventQueue` pops the first event from the event queue. Then, `EsynetEventQueue` calls `EsynetFoundation` to response this event. `EsynetFoundation` distinguishes the type of the event and calls a corresponding router or NI to respond to the event. Further, `EsynetRouter` and `EsynetNI` perform the function related to the event. When handle event, simulation components may generate new events. These new events are collected and injected into the event queue as well. 
 
-`EsynetEventQueue` provides `insertEvent` method to insert new event into the queue. `InsertEvent` should be provided the reference to an event and the event are inserted directly. 
-```C++
-inline void insertEvent(const EsynetEvent & e);
-```
+# Events in Esynet
 
-`EsynetEventQueue` provides `simulator` to perform the simulation. All the events not later than `sim_cycle` (before and equal) are handled by the event queue. 
-```C++
-void simulator( long long int sim_cycle );
-```
-The event queue only recognize the [network platform](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform) (`EsynetFoundation`) through a pointer to simulation components `mp_sim_platform`. The network platform contains the entire NoC. The event queue calls the network platform to handle events.
-
-| Related topics |
-| --- |
-| See also [Event trace]() for more information about events used to record simulation, how to generate event trace.<br/> See also [Benchmark trace]() for more information about how to generate benchmark trace. |
-
-# Simulation Components
-
-ESYNet provides `EsynetSimBaseUnit` as the base-class for simulation components. The simulation components must inhert from `EsynetSimBaseUnit`, otherwise, they cannot be called by event queue.
-
-Event queue calls the simulation components by `eventHandler` function.
-```C++
-virtual void eventHandler(double time, const EsynetEvent & mess);
-```
-It accepts the simulation time and the reference to the event. `eventHandler` is a virtual function which can be overloaded with different operations. By default, it uses update simulation time. 
-
-`time` is used to update the simulation cycle of each simulation component. Because there is no global time counter in ESYNet. The simulation cycle is stored within each simulation component. The simulation cycle are synchronized by `eventHandler`. In overloaded functions, it should not be forgot to update simulation time by `setTime`.
-```C++
-void setTime( double time );
-```
-
-The new events generated by `eventHandler` cannot be inserted into the event queue directly. The new events are stored in an event vector in `EsynetSimBaseUnit`. `EsynetSimBaseUnit` provides methods to operate on the event vector.
-```C++
-void addEvent(const EsynetEvent & event);
-const vector< EsynetEvent > & eventQueue();
-void clearEventQueue();
-```
-The event queue can get the new events after `eventHandler`.
-
-The template to handle event should like follow. First, call `eventHandler` to handle the event. `eventHandler` does the correct operation, update status and generate new event. Then, call `eventQueue` to get the new event and insert them into the event queue. At last, call `clearEventQueue` to clear the events. 
-```C++
-mp_sim_platform->eventHandler( m_current_time, current_message );
-for ( size_t i = 0; i < mp_sim_platform->eventQueue().size(); i ++ )
-{
-    insert( mp_sim_platform->eventQueue()[ i ] );
-}
-mp_sim_platform->clearEventQueue();
-```
-Moreover, simulation components can be orgranized in a hierarchy way. The inner simulation components can be called by outer simulation components. The new event generates by the inner simulation components are inserted to the event vector of the outer simulation components. The event queue can get all new events from the event vector of outer simulation componnets.
-
-Simulation components (classes which inherit from `EsynetSimBaseUnit`) include [`EsynetFoundation`](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform).
-
-`EsynetFoundation` provides overload `eventHandler` to handle events. At first, event handler set the simulation time of network platform and all routers and NIs. Then, event handler calls 5 event handler methods according to the type of event. At last, event handler collects new events generated by routers and NIs and stores them in the event vector. 
-
-# Event Structure
-
-ESYNet defines five events, includes: [packet generation](#Packet-generation-event) (`EVG`), [router pipeline](#Router-pipeline) (`ROUTER`), [link transmission](Link-transmission-event) (`WIRE`), [credit transmission](Credit-transmission-event) (`CREDIT`) and [NI read](NI-read-event) (`NIREAD`).
-
-ESYNet provides `EsynetEvent` to define the event structure. The class is defined in `esynet_event.h` and `esynet_event.cc`. `m_event_time` means the time when the simulation engine should respond to this event. The events are ordered by this field. `m_mess_type` means the event type. The group of `m_src_id`, `m_src_pc` and `m_src_vc` as well as the group of `m_des_id`, `m_des_pc` and `m_des_vc` specify which simulation component should be called to respond this event. Each event structure contains a field of flit structure to store more information. The flit structure is defined in `esynet_flit.h` and described in [Flit structure]().
-
-# Events in ESYNet
+ESYNet provides `EsynetEvent` to store the information for different events.
 
 ## Packet generation event
 
-Packet generation event (`EVG`)  means a new packet should be injected into the network. `EVG` events are generated by the [traffic generator]() or [integration APIs](). 
+Packet generation event (EVG) means a new packet should be injected into the network. The traffic generator or integration APIs generate EVG events.
 
-`EsynetEvent` provides `generateEvgEvent` to generate a `EVG` event. 
-```C++
-static EsynetEvent generateEvgEvent(double time, long src, long des, long pac_size, long msgno, double e2e_start, long flag = 0, long ack = -1 );
-```
-It should provides the following information.
+`EsynetEvent` provides `EsynetEvent::generateEvgEvent` to generate a EVG event. EVG event should provides the following information.
 
-| Fields | Data type | NOTE |
-| ------ | --------- | ---- |
-| `m_event_time` | `double` | The injection time of the packet. |
-| `m_mess_type`  | `long`   | `EVG`.                            |
-| `m_src_id`     | `long`   | Source router id.                 |
-| `m_des_id`     | `long`   | Destination router id.            |
-| `m_flit`       | `EsynetFlit ` | The head flit of new packet. |
-| `m_flit.m_id` | `long` | Packet id. |
-| `m_flit.m_pac_size` | `long` | Packet size in flit. |
-| `m_flit.m_type` | `FlitType ` | `EsynetFlit::FLIT_HEAD`. |
-| `m_flit.m_src` | `long` | Source router id. |
-| `m_flit.m_des` | `long` | Destination router id. |
-| `m_flit.m_flag` | `uint16_t` | Flit flags. Set `FLIT_ACK` if the packet is acknowledge packet. |
-| `m_flit.m_flit_start_time` | `double` | The injection time of the packet. |
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_event_time`     | `double`     | The injection time of the packet. |
+| `EsynetEvent::m_event_type`     | `long`       | `EsynetEvent::EVG`. |
+| `EsynetEvent::m_src_id`         | `long`       | Source router id. |
+| `EsynetEvent::m_des_id`         | `long`       | Destination router id. |
+| `EsynetEvent::m_flit`           | `EsynetFlit` | The head flit of new packet. |
 
-`EsynetFoundation` provides `receiveEvgMessage` method to handle `EVG` event. The network platform calls the NI connected to the router specified by `m_des_id` to respond `EVG` event. NI generate all the flits for the packets and stores flits in the injection queue. See also [Traffic generation]() for more information.
+`EsynetEvent::m_flit` should provide the following information.
+
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetFlit::m_id`              | `long`       | Packet id. |
+| `EsynetFlit::m_pac_size`        | `long`       | Packet size in flit. |
+| `EsynetFlit::m_type`            | `FlitType`   | `EsynetFlit::FLIT_HEAD`. |
+| `EsynetFlit::m_src_ni`          | `long`       | Source router id. |
+| `EsynetFlit::m_des_ni`          | `long`       | Destination router id. |
+| `EsynetFlit::m_flag`            | `uint16_t`   | Flit flags. |
+| `EsynetFlit::m_flit_start_time` | `double`     | The injection time of the packet. |
+
+`EsynetFoundation` provides `EsynetFoundation::receiveEvgMessage` method to handle EVG event. The network platform calls the NI specified by 
+`EsynetEvent::m_des_id` to respond EVG event. NI generates all the flits for the packets and stores flits in the injection queue. See also Traffic generation for more information.
 
 ## Router pipeline
 
-Router pipeline event (`ROUTER`) means one clock cycle for the pipeline in the router. `ROUTER` event provides the ability for ESYNet to perform the cycle-accuracy simulation. `ROUTER` events are generated by the simulation engine itself. 
+Router pipeline event (ROUTER) means one clock cycle for the pipeline in the router. ROUTER event provides the ability for ESYNet to perform the cycle-accuracy simulation. The simulation engine itself generates ROUTER events.
 
-`EsynetEvent` provides `generateRouterEvent` to generate a `ROUTER` event. 
-```C++
-static EsynetEvent generateRouterEvent(double time, double pipe, long id = -1 );
-```
-It should provide the following information.
+`EsynetEvent` provides `EsynetEvent::generateRouterEvent` to generate a ROUTER event. ROUTER event should provide the following information.
 
-| Fields | Data type | NOTE |
-| ------ | --------- | ---- |
-| `m_event_time` | `double` | The simulation cycle. |
-| `m_pipe_time`  | `double` | The period of the pipeline in cycle. |
-| `m_mess_type`  | `long`   | `ROUTER`.                            |
-| `m_src_id`     | `long`   | Specified router to respond this event. Default value is `-1`. |
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_event_time` | `double` | The simulation cycle. |
+| `EsynetEvent::m_pipe_time`  | `double` | The period of the pipeline in cycle. |
+| `EsynetEvent::m_event_type` | `long`   | `EsynetEvent::ROUTER`. |
+| `EsynetEvent::m_src_id`     | `long`   | Specified router to respond this event. Default value is -1. |
 
-`ROUTER` event is the first event in the event queue.  It is inserted when the simulation starts. 
+ROUTER event is the first event in the event queue. When initializing the event queue, the event queue injects the first ROUTER event.
 
-`EsynetFoundation` provides `receiveRouterMessage` method to handle `ROUTER` event. During the simulation, the network platform generates the next `ROUTER` event when it responds to one `ROUTER` event. The simulation cycle of the next `ROUTER` is calculated by added `m_pipe_time` to `m_event_time`. By default, the network platform calls all the routers and NIs to respond `ROUTER` event. Each router and NI does the pipeline once when they receive `ROUTER` event. See also [Router pipeline]() and [NI pipeline]() for more information.
+`EsynetFoundation` provides `EsynetFoundation::receiveRouterMessage` method to handle ROUTER event. During the simulation, the network platform generates the next ROUTER event when it responds to one ROUTER event. The simulation cycle of the next ROUTER is calculated by added `EsynetEvent::m_pipe_time` to `EsynetEvent::m_event_time`. By default, the network platform calls all the
+routers and NIs to respond ROUTER event. Each router and NI does the pipeline once when they receive ROUTER event. See also Router pipeline and NI pipeline for more information.
 
-ESYNet can support multi-clock-domains in NoC which means simulation components should not respond `ROUTER` event at the same time. ESYNet designs following rules to handle multi-clock-domains:
-* The basic clock period is 1.0 cycle. One `ROUTER` event with `m_pipe_time` as 1.0 can trigger all routers and NIs within the base clock domain.
-* Another clock period is measured by the basic clock period. One `ROUTER` event with `m_pipe_time` not as 1.0 can only trigger the router and NI specified by `m_src_id`. 
+ESYNet can support multi-clock-domains in NoC, which means simulation components may not respond ROUTER event at the same time. The basic clock period is 1.0 cycle. One ROUTER event with `EsynetEvent::m_pipe_time` as 1.0 can trigger all routers and NIs within the base clock domain. Another clock period is measured by the basic clock period. One ROUTER event with `EsynetEvent::m_pipe_time` not as 1.0 can only trigger the router and NI specified by `EsynetEvent::m_src_id`.
 
-The network platform also calls traffic generator in `ROUTER` events. The traffic generator is only called by the `ROUTER` event with `m_pipe_time` as 1.0. See also [Traffic generation]() for more information.
+The network platform also calls traffic generator in ROUTER events. The traffic generator is only called by the ROUTER event with `EsynetEvent::m_pipe_time` as 1.0. See also Traffic generation for more information.
 
 ## Link transmission event
 
-Link transmission event (`WIRE`)  means a flit transmits through one link. `WIRE` events are generated by the [link transmission stage in router pipeline](). 
+Link transmission event (WIRE) means a flit transmits through one link. WIRE events are generated by the link transmission stage in router pipeline.
 
-`EsynetEvent` provides `generateWireEvent` to generate a `WIRE` event. 
-```C++
-static EsynetEvent generateWireEvent(double time, long src, long src_pc, long src_vc, long des, long des_pc, long des_vc, const EsynetFlit & flit);
-```
-It should provides the following information. One `WIRE` event means `m_flit` transmits from `m_src_vc` of `m_src_pc` of `m_src_id` to `m_des_vc` of `m_des_pc` of `m_des_id` at `m_event_time`.
+`EsynetEvent` provides `EsynetEvent::generateWireEvent` to generate a WIRE event. One WIRE event means `EsynetEvent::m_flit` transmits from `EsynetEvent::m_src_vc` of `EsynetEvent::m_src_pc` of `EsynetEvent::m_src_id` to `EsynetEvent::m_des_vc` of `EsynetEvent::m_des_pc` of `EsynetEvent::m_des_id` at `EsynetEvent::m_event_time`. WIRE event should provides the following information. 
 
-| Fields | Data type | NOTE |
-| ------ | --------- | ---- |
-| `m_event_time` | `double` | The time when the flit should be received by destination router. |
-| `m_mess_type`  | `long`   | `WIRE`.                            |
-| `m_src_id`     | `long`   | Source router.                 |
-| `m_src_pc`     | `long`   | Output physical port of source router.  |
-| `m_src_vc`     | `long`   | Output virtual channel of source router.  |
-| `m_des_id`     | `long`   | Destination router.            |
-| `m_des_pc`     | `long`   | Input physical port of destination router. |
-| `m_des_vc`     | `long`   | Input virtual channel of destination router. |
-| `m_flit`       | `EsynetFlit ` | The transmitted packet. |
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_event_time` | `double`     | The time when the flit should be received by the destination router. |
+| `EsynetEvent::m_event_type` | `long`       | `EsynetEvent::WIRE`. |
+| `EsynetEvent::m_src_id`     | `long`       | Source router. |
+| `EsynetEvent::m_src_pc`     | `long`       | Output physical port of source router. |
+| `EsynetEvent::m_src_vc`     | `long`       | Output virtual channel of source router. |
+| `EsynetEvent::m_des_id`     | `long`       | Destination router. |
+| `EsynetEvent::m_des_pc`     | `long`       | Input physical port of destination router. |
+| `EsynetEvent::m_des_vc`     | `long`       | Input virtual channel of destination router. |
+| `EsynetEvent::m_flit`       | `EsynetFlit` | The transmitted packet. |
 
-`EsynetFoundation` provides `receiveWireMessage` method to handle `WIRE` event. The network platform calls the router or NI specified by `m_des_id` to respond `WIRE` event. See also [Receive flit in router]() and [Receive flit in NI] for more information. The network platform also calls the router or NI specified by `m_src_id` to clear the status of link.
+`EsynetFoundation` provides `EsynetFoundation::receiveWireMessage` method to handle WIRE event. The network platform calls the router or NI specified by `EsynetEvent::m_des_id` to respond WIRE event. See also Receive flit in the router and [Receive flit in NI] for more information. The network platform also calls the router or NI specified by `EsynetEvent::m_src_id` to clear the status of the link.
+
+The source and destination id encode the routers and NIs in the same field. The lower part of the value is used to specified routers; the higher part of the value is used to specified NI. For example, for an 8x8 regular mesh topology, 0-63 is used to label routers; 64-127 is used to label NIs.
 
 ## Credit transmission event
 
-Credit transmission event (`CREDIT`)  means a credit information transmits through one link. The credit means the number of free-slots in the input channel/virtual channel connected with the output channel/virtual channel. In credit-based flow control, the credit is transmitted by the wires between routers as well. The `WIRE` events are generated by the router pipeline as well. See [flow control] for more information.
+Credit transmission event (CREDIT) means a credit value transmits through one link. The credit means the number of free slots in the virtual channels of the input channels connected with the virtual channels of the output channels. In credit-based flow control, the credit is transmitted by the wires between routers as well. The CREDIT events are generated by the router pipeline as well. 
+See [flow control] for more information.
 
-`EsynetEvent` provides `generateCreditEvent` to generate a `CREDIT` event. 
-```C++
-static EsynetEvent generateCreditEvent(double time, long src, long src_pc, long src_vc, long des, long des_pc, long des_vc, long credit );
-```
-It should provides the following information.
+`EsynetEvent` provides `EsynetEvent::generateCreditEvent` to generate a CREDIT event. CREDIT event should provides the following information.
 
-| Fields | Data type | NOTE |
-| ------ | --------- | ---- |
-| `m_event_time` | `double` | The time when the flit should be received by destination router. |
-| `m_mess_type`  | `long`   | `WIRE`.                            |
-| `m_src_id`     | `long`   | Source router.                 |
-| `m_src_pc`     | `long`   | Input physical port of source router.  |
-| `m_src_vc`     | `long`   | Input virtual channel of source router.  |
-| `m_des_id`     | `long`   | Destination router.            |
-| `m_des_pc`     | `long`   | Output physical port of destination router. |
-| `m_des_vc`     | `long`   | Output virtual channel of destination router. |
-| `m_flit.m_id`       | `long` | Credit value. |
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_event_time` | `double` | The time when the flit should be received by destination router. |
+| `EsynetEvent::m_event_type` | `long`   | `EsynetEvent::CREDIT`. |
+| `EsynetEvent::m_src_id`     | `long`   | Source router. |
+| `EsynetEvent::m_src_pc`     | `long`   | Input physical port of source router. |
+| `EsynetEvent::m_src_vc`     | `long`   | Input virtual channel of source router. |
+| `EsynetEvent::m_des_id`     | `long`   | Destination router. |
+| `EsynetEvent::m_des_pc`     | `long`   | Output physical port of destination router. |
+| `EsynetEvent::m_des_vc`     | `long`   | Output virtual channel of destination router. |
 
-`EsynetFoundation` provides `receiveCreditMessage` method to handle `CREDIT` event. The network platform calls the router or NI specified by `m_des_id` to respond `CREDIT` event. See also [flow control] for more information.
+`EsynetEvent::m_flit` should provide the following information.
+
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_flit.m_id`  | `long`   | Credit value. |
+
+`EsynetFoundation` provides `EsynetFoundation::receiveCreditMessage` method to handle CREDIT event. The network platform calls the router or NI specified by `EsynetEvent::m_des_id` to respond CREDIT event. See also [flow control] for more information.
 
 ## NI read event
 
-NI read event (`NIREAD`)  means a packet should be ejected from the network. `NIREAD` events are generated by the [integration APIs](). 
+NI read event (NIREAD) means a packet should be ejected from the network. Network interfaces and the integration APIs generate NIREAD events.
 
-`EsynetEvent` provides `generateNIReadEvent` to generate a `NIREAD` event. 
-```C++
-static EsynetEvent generateNIReadEvent(double time, long ni);
-```
-It should provides the following information.
+`EsynetEvent` provides `EsynetEvent::generateNIReadEvent` to generate a NIREAD event. NIREAD event should provide the following information.
 
-| Fields | Data type | NOTE |
-| ------ | --------- | ---- |
-| `m_event_time` | `double` | The ejection time of the packet. |
-| `m_mess_type`  | `long`   | `NIREAD`.                            |
-| `m_src_id `     | `long`   | The NI id.                 |
+| Fields | Data type | Note |
+| ---- | ---- | ---- |
+| `EsynetEvent::m_event_time` | `double` | The ejection time of the packet. |
+| `EsynetEvent::m_event_type` | `long`   | `EsynetEvent::NIREAD`. |
+| `EsynetEvent::m_src_id`     | `long`   | The NI id. |
 
-`EsynetFoundation` provides `receiveNireadMessage` method to handle `NIREAD` event. The network platform calls the NI by `m_des_id` to respond `NIREAD` event. NI ejects one packet out from the eject queue. See also [NI pipeline]() for more information.
-
-# How to Add New Events
-
-It is suggest to add new events by following flow:
-* Add the new event in `EsynetEvent::EventType`. The id of new event should be lower than 10 because the codes larger than 20 are used by the events to record the simulation.
-* Add a static method in `EsynetEvent` to generate the new event. The static method assigns value to the necessary fields for the new event.
-* (Optional) add the print string in the friend function `EsynetEvent::operator<<`.
-* Add the event handler function in `EsynetFoundation`. The event handle function accepts the reference to the event.
-* Add the event handler function into the switch-case structure in `EsynetFoundation::eventHandler`.
+`EsynetFoundation` provides `EsynetFoundation::receiveNireadMessage` method to handle NIREAD event. The network platform calls the NI specified by `EsynetEvent::m_des_id` to respond NIREAD event. NI ejects one packet out from the eject queue. See also NI pipeline for more information.
