@@ -9,7 +9,7 @@ ESYNet defines the options list based on `EsyArgumentList`. The default options 
 
 The options of ESYNet can be categorized into several groups as follow.
 
-## Network Configuration Options
+# Network Configuration Options
 
 These options are used to specify the topology, routing algorithm, and switch method of the network as well as the architecture of the router and the network interface.
 
@@ -69,7 +69,7 @@ These options are used to specify the topology, routing algorithm, and switch me
 
 See [Network Generator](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Generator) for details.
 
-## Simulation Control Options
+# Simulation Control Options
 
 These options are used to control the simulation procedure. 
 
@@ -99,7 +99,7 @@ These options are used to control the simulation procedure.
 
 See [Simulation Control](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Control) for details.
 
-## Traffic Injection Options
+# Traffic Injection Options
 
 These options are used to specify the injected traffic during the simulation. The necessary options include the traffic pattern and the packet injection rate.
 
@@ -144,7 +144,7 @@ These options are used to specify the injected traffic during the simulation. Th
 
 See [Traffic Generator](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Traffic-Generator) for details.
 
-## Event Trace Options
+# Event Trace Options
 
 These options are used to specify the event trace file and the output stream to the event trace file.
 
