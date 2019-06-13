@@ -5,11 +5,6 @@
 
 ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. 
 
-```mermaid
-graph TD
-A-->B
-```
-
 # Event-driven Simulation
 
 The event-driven simulator consists of a simulation engine and simulation components. Simulation engine drives the simulation process forward while simulation components store the status and do the operations. In ESYNet, simulation components include routers and network interfaces.
