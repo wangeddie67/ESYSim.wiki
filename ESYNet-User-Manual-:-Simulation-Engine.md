@@ -1,4 +1,5 @@
 - [Event-driven Simulation](#Event-driven-Simulation)
+- [Events in Esynet](#Events-in-Esynet)
 
 ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. 
 
