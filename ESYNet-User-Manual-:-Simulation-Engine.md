@@ -1,7 +1,7 @@
 - [Event-driven Simulation](#Event-driven-Simulation)
 - [Events in Esynet](#Events-in-Esynet)
 - [Event Handler Flow](#Event-Handler-Flow)
-- [How to](#How-to)
+- [HOW TO](#How-to)
 
 ESYNet utilizes an event-driven simulation engine to perform the cycle-accurate simulation. 
 
