@@ -10,4 +10,4 @@
 * [Network Platform](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform)
 * [Router Module](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Router-Module)
 * [Network Interface Module](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Interface-Module)
-* [Benchmark and Event Trace](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Event-Trace)
+* [Trace File](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Trace-File)
