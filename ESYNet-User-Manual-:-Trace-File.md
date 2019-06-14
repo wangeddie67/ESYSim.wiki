@@ -31,6 +31,8 @@ The format of the event trace file is defined in `EsyDataItemEventTrace`, which 
 | `EsyDataItemEventTrace::m_flit_flag` | `short` | Flag of one flit. |
 | `EsyDataItemEventTrace::m_start_time` | `short` |  Generation time of the packet. |
 
+Limited by the data size, the event trace supports 32768 Routers and NIs ($2^15$), as well as 128 physical channels or virtual channels ($2^7$), which is far beyond necessary.  
+
 ## Event List
 
 During the simulation, except the events driving the simulation (EVG, ROUTER, WIRE, CREDIT, NIREAD), simulation components generate many events to record the simulation operations. These events are injected into the event queue as well.
@@ -79,7 +81,7 @@ The format of the benchmark trace file is defined in `EsyDataItemBenchmark`. One
 | `EsyDataItemBenchmark::m_des` | `short` | Destination NI id. |
 | `EsyDataItemBenchmark::m_size` | `short` | Number of flit. |
 
-Limited by the data size, the benchmark file supports 32768 NIs ($2^15$) which is far beyond necessary.  
+Limited by the data size, the benchmark trace supports 32768 NIs ($2^15$) which is far beyond necessary.  
 
 ## Input Benchmark Interface
 
