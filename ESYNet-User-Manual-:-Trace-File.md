@@ -2,6 +2,9 @@ ESYNet uses two kinds of trace files, including benchmark trace file and event t
 
 ESYSim provides a general interface `EsyDataItemIStream` and `EsyDataItemOStream` to read and writing trace file. See []() for details.
 
+- [Event Trace File](#Event-Trace-File)
+- [Benchmark Trace File](#Benchmark-Trace-File)
+
 ### Output Event Trace
 
 Event queeu can generate the event trace to record all flit movement and status 
