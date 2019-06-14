@@ -1,0 +1,387 @@
+## Router Module
+
+ESYNet provides `EsynetRouter` to model a traditional 5-stage pipeline router.
+
+### Router Architecture
+
+`EsynetRouter` has several input and output physical channels. The number of 
+input ports and output ports are same. The number of physical ports can be 
+specified by option `-phy_number` or by a network configuration file. 
+`EsynetRouter` provides two STL vector to store input and output ports, 
+`EsynetRouter::m_input_port` and `EsynetRouter::m_output_port`. 
+
+Input ports have several virtual channels. The number of virtual channels for 
+one physical channel can be specified by option `-vc_number` or a network 
+configuration file. By default, each physical channel has one virtual channel.
+Input virtual channel holds a input buffer. The size of input buffer can also 
+be specified by option `-in_buffer_size` or a network configuration file. 
+
+Output ports does not have virtual channels. The output port can also have a 
+buffer specified by `-out_buffer_size` or a network configuration files. But, 
+the output buffer are not used currently. Output ports also hold the status of 
+the connected link.
+
+Each router has one crossbar to deliver packets between input ports and output 
+ports. The size of the crossbar is determined by the physical channel. Thus, 
+only one virtual channel from one physical channel can occupy the crossbar.
+
+`EsynetRouter` provides a statistics unit which is empty currently. 
+
+### Pipeline
+
+`EsynetRouter` describes a tranditional 5-stage pipeline router. When one flit 
+is accepted by the router, the flit is stored into the input buffer. When the 
+flit reaches the head of input buffer, it needs 5-step before the flit leaves 
+the network. The status of pipeline is presented by the status of input virtual 
+channel `esynet::EsynetVCStatus`.
+
+The initializattion status of one virtual channel is `esynet::VCS_INIT`. When 
+the head flit arrives at the top of input buffer, the status changes to 
+`esynet::VCS_ROUTING`. 7
+
+`EsynetRouter::routingDecision` calculates the forward direction (next-stage 
+router and virtual channel) for all virtual channel with status of 
+`esynet::VCS_INIT`. This stage is called *Routing Calculation* (RC). Then the 
+status changes to `esynet::VCS_VC_AB`.
+
+`esynet::VCS_VC_AB`
+
+`esynet::VCS_SW_AB`
+
+`esynet::VCS_SW_TR`
+
+`EsynetRouter::routerSimPipeline` call the function of each stage to perform 
+the pipeline. 
+
+### Routing Algorithm
+
+`EsynetRouter` provides the pointer to the function of routing algorithm. These 
+functions must follow the same declartion format as a member of `EsynetRouter`.
+```c++
+void (EsynetRouter::*m_curr_algorithm)(long des, long src, long s_ph, long s_vc);
+```
+The routing algorithm determines the output port and the virtual channel in 
+next router based on the source, destination and current router. Moreover, 
+the status of routers, the input virtual channel and physical channel can be 
+used in the routing algorithm. For eaxmple, DyXY routing algorithm uses credit 
+to select the direction with less congestion. 
+
+The routing decision are stored by `EsynetRouter::addRouting`. If the routing 
+decision are not registered by `EsynetRouter::addRouting`, the packet cannot be 
+forward.
+
+#### Single Ring
+
+Single ring routing algorithm (option `-routing_alg` is `SingleRing`) only uses 
+one direction in the ring. Except the packets which have arrived at destination 
+router, other packets are all forward to up direction (router with larger id). 
+Packets can be assigned to all virtual channels. 
+See `EsynetRouter::algorithmSingleRing`.
+
+#### Double Ring
+
+Doule ring routing algorithm (option `-routing_alg` is `DoubleRing`) uses both 
+up direction (routers with larger id) and down direction (routers with smaller 
+id). Packets select direction according to the distance between the source and 
+destination on different directions. Packets can be assigned to all virtual 
+channels.
+See `EsynetRouter::algorithmDoubleRing`.
+
+#### XY 
+
+XY routing algorithm (option `-routing_alg` is `XY`) is most basic 
+deterministic routing algorithm for 2D mesh topology. Packets go along the X 
+axis first until the router with same row of the source router and same column 
+of the destination router. Then packets turn to Y axis and forward until the 
+destination router. XY is a deadlock-free routing algorithm. Packets can be 
+assigned to all virtual channels.
+See `EsynetRouter::algorithmXY`.
+
+#### TXY 
+
+TXY routing algorithm (option `-routing_alg` is `TXY`) is very similar to XY. 
+Packets go along the X axis first until the router with same row of the source 
+router and same column of the destination router. Then packets turn to Y axis 
+and forward until the destination router. The difference lies in that axis, 
+packets can select the direction on X or Y axis with shorter distance because 
+torus topology provides the links between the routers on both boundary. Packets 
+can be assigned to virtual channel 0.
+See `EsynetRouter::algorithmTXY`.
+
+#### DyXY
+
+DyXY routing algorithm (option `-routing_alg` is `DyXY`) is a dynamic 
+congestion-aware routing algorithm. If the destination router is on the north, 
+south, west, or east of current router, packets forward to the destination 
+router directly. If the destination router is on the north-west, north-east, 
+south-west, or south-east of current router, packets have two possible 
+directions. Routing algorithm selects the direction with less congestion which 
+means higher credit value. 
+See `EsynetRouter::algorithmDyXY`.
+
+DyXY is not a deadlock-free routing algorithm natually. To avoid deadlock, 
+the north port and south port must have two virtual channels. Eastern packets 
+(the destination router is on the east, north-east and south-east of the source 
+router) are assigned to virtual channel 0 on north and south direction. Western 
+packets (the destination router is on the west, north-west and south-west of 
+the source router) are assigned to virtual channel 1 on north and south 
+direction. 
+
+#### Diamension Mesh 
+
+Diamension mesh routing algorithm (option `-routing_alg` is `DiaMesh`) is the 
+extension of XY routing algorithm. Packets are move along each axis until the 
+router with same index on the axis.  Packets can be assigned to all virtual 
+channels.
+See `EsynetRouter::algorithmDiaMesh`.
+
+Take the packet from router 0 to router 27 in 4x4x4 mesh network as example. 
+The coordinate of the source and destination router is (0,0,0) and (3,2,1) 
+respectively. The first number in the turple is the index on axis 0, and so on. 
+The packet starts from router (0,0,0), and move along the axis 0 to router 
+(3,0,0). Then, the packet turns to axis 1, and move to router (3,2,0). At last, 
+the packet turns to axis 2, and move to router (3,2,1).
+
+#### Diamension Torus
+
+Diamension torus routing algorithm (option `-routing_alg` is `DiaTorus`) is the 
+extension of TXY routing algorithm. Similarly with diamension mesh routing 
+algorithm, Packets are move along each axis until the router with same index on 
+the axis. The difference lies in that axis, packets can select the direction on
+axis with shorter distance because torus topology provides the links between 
+the routers on both boundary.  Packets can be assigned to all virtual channels.
+See `EsynetRouter::algorithmDiaTorus`.
+
+#### Table-based
+
+Table-based routing algorithm (option `-routing_alg` is `Table`) is used to 
+define a deterministic routing algorithm for any topology. It presents the 
+routing algorithm in a look-up table (`EsynetRouter::m_routing_table`), which 
+is indexed by the destination router and stores the output ports and virtual 
+channels. 
+
+```C++
+std::vector< std::vector< std::pair< long, esynet::EsynetVC > > >
+```
+The routing table has two label of index. The first index is the destination 
+router. The second index is different possible forward direction based on 
+source address. The first field of items in the table is the source router and 
+the second field of items in the table is forward direction. If the direction 
+is not related to the source router, the first field should fill with `-1`. 
+Otherwise, the first field should fill with the source router. 
+See `EsynetRouter::algorithmTable`.
+
+The routing table is specified by option `-routing_table`. The routing table 
+file is a text file. Each line in the text file presents one item in the 
+routing table. Each line has following fields:
+
+- The router id. Specifies the router of this item. It must be a valid router 
+id.
+- The destination router. It must be a valid router id.
+- The source router. If the forward direction are not related to the source 
+router, this field can be `-1`. Otherwise, it must be a valid router id.
+- The output physical channel. 
+- The input virtual channel in next router.
+
+It must be addressed that the source address of items with the same destination 
+router must cover all the source router. Therefore, there is either one item 
+with source router as `-1` to specify the same forward address for all source 
+routers, or there are items as same as the number of routers to specify the 
+forward address for all source routers individually. 
+
+### Arbiter
+
+Arbiters are implemented in the routers for virtual channel allocation and 
+switch arbitration. There are several popular arbiters. See "Principles and 
+Practices of Interconection Networks" for defail introduction.
+
+ESYNet provides `EsynetArbiter` to implement an arbiter. Each instance of 
+`EsynetArbiter` corresponding to an abiter.
+
+`EsynetArbiter` provides three kinds of arbiters, including random arbiter, 
+Round-Robin arbiter, and matrix arbiter (ARBITER_MATRIX). The type of arbiter 
+is determined by option `-arbiter`. The arbitration algorithm and the size of 
+arbiter is determined by the construction function.
+
+The arbiter makes the grant according to the request and the status of the 
+arbiter. The status of the arbiter is stored in `EsynetArbiter` and the request 
+is set by `EsynetArbiter::setRequest` function. `EsynetArbiter::setRequest` can 
+set the request by a vector of boolean signals reg or set the request of the 
+signal specified by a. `EsynetArbiter` gives out the index of granted signals 
+by `EsynetArbiter::grant` function.
+
+Grant function also updates the status of the arbiter. Even with the same 
+request, the output of two time of grant functions can be different. In the 
+view of one arbiter, it only recognizes the request signals. But in the view of 
+the router, the arbiter makes decision among virtual channels or physical 
+channel. Thus, `EsynetArbiter` provides the ability to make connection between 
+virtual channels and the request signals. According to the map between virtual 
+channels and request signals, `EsynetArbiter` can set the request from one 
+virtual channel as well as give out the virtual channel which gets grant 
+directly.
+
+`EsynetRouter` provides four groups of arbiters. 
+`EsynetRouter::m_vc_input_arbiter` and `EsynetRouter::m_vc_output_arbiter` are 
+used in virtual channel allocation.
+- `EsynetRouter::m_vc_input_arbiter` finds out the grant for the virtual 
+channels require the same virtual channel in the neighbor router. The 
+requirements are provided by routing algorithm.
+- `EsynetRouter::m_vc_output_arbiter` finds out the virtual channel in the 
+neighbor router which should be assigned with the virtual channel. The 
+requirements are provided by the result of `EsynetRouter::m_vc_output_arbiter`. 
+If a packet can be forward to multiple directions (different virtual channels 
+or physical channels), it is possible that the packet gets multiple grants from 
+virtual channel in the neighbor routers. Thus, it is necessary to select one 
+from these grant.
+
+`EsynetRouter::m_port_input_arbiter` and `EsynetRouter::m_port_output_arbiter` 
+are used in switch arbitration.
+- `EsynetRouter::m_port_input_arbiter` finds out which input virtual channel 
+can be delivered through crossbar.
+- `EsynetRouter::m_port_output_arbiter` finds out which physical channel can 
+use link.
+
+#### Random arbiter
+
+Random arbiter chooses one request randomly. The choose is made by random 
+generator `EsynetSRGenFlatLong`. Random arbiter does not store any status. 
+Grant clears all request signals. If there is no valid request signal, grant 
+return `-1`.
+
+#### Round-Robin arbiter
+
+Round-Robin arbiter loops all the request signals in a certain order until a 
+valid request signal. For the next time, it loops from the grant signal of last 
+time. In this way, all the request signals have their chance to be assigned 
+highest priority. The fairness of Round-Robin arbiter is weaker than matrix 
+arbiter, but it sill be reasonable acceptable. Moverover, Round-robin arbiter 
+is simpler.
+
+`EsynetArbiter` stores the last grant signal in 
+`EsynetArbiter::m_state_vector`, which is a 1-D vector of boolean. The item for 
+last grant signal is set by True.
+
+Grant function loops all the request signals from the last grant signal stored 
+in `EsynetArbiter::m_state_vector`. The first valid request signal is assigned 
+as grant signal. If there is no valid request signal, grant return `-1`.
+
+`EsynetArbiter` provides the ability to assign highest or lowest priority to a 
+port by changing the value of D-FF. If one signal is set with highest priority, 
+the loop for next arbitration starts from the special signal; if one signal is 
+set with lowest priority, the loop for next arbitration starts from the next 
+signal to the special signal. It is very critical that the assigned priority 
+only valid for next time of arbitration because the granted request signals 
+must be assigned with lowest priority after arbitration. Thus, the user-defined 
+priority should be set again after each arbitration.
+
+#### Matrix arbiter
+
+Matrix arbiter is named after the matrix array of D-FF to store the arbiter 
+register. The D-FF in row `i` and column `j` indicates that request `i` takes 
+priority over request `j`. The main idea behinds the allgorithm is that the 
+last granted signals should be assigned to the lowest priority while the 
+priority of other request signals keep the same. The details and example of 
+matrix arbiter can be found in book "Principles and Practices of Interconection 
+Networks".
+
+`EsynetArbiter` stores the status of D-FF in matrix array in 
+`EsynetArbiter::m_state_matrix`, which is a 2-D matrix of boolean. 
+
+Grant function loops all the request signals to find the grant signals meet 
+following condition: no valid request signal has higher priority over the grant 
+signal. In other word, if the grant signal is `a`, 
+`m_state_matrix[i][a]` for valid request `i` must be all False. If no request 
+signal meets such a condition, grant funcion returns `-1`.
+
+After finding the grant signals, grant function updates D-FF. Grant function 
+clears all the D-FF in the same row as the grant signals and set the D-FF in 
+the same column as the grant signals. In this way, the priority of the grant 
+signal drops the lowest.
+
+`EsynetArbiter` provides the ability to assign highest or lowest priority to a 
+port by changing the value of D-FF. It is very critical that the assigned 
+priority only valid for next time of arbitration because the granted request 
+signals must be assigned with lowest priority after arbitration. Thus, the 
+user-defined priority should be set again after each arbitration.
+
+### Switch
+
+ESYNet supports a typical wormhole switch methods. Different from the 
+store-and-forward and virtual-cut method, packets can be forward to next router 
+as long as the packets arrive at the top of input buffer. One packet can be 
+distributed into several routers. The key points to implement wormhole switch 
+methods as follow.
+
+- Head flit builds up a channel between the input virtual channel and the 
+input virtual channel in next router. Other flits follow the channel. The 
+channel is released after the tail flits have been delivered. 
+- One link between routers can be shared by several virtual channels. If one 
+virtual channel is blocked due to flow control, other virtual channel can 
+occupy the link.
+
+Wormhole switch methods work effectively for the topology without ring (torus 
+topology can be seen as a collection of rings). Moreover, wormhole switch 
+methods work for all topology if packets only have 1 flit. However, if packets 
+have more than 1 flit, wormhole switch leads to deadlock in the topology with 
+ring. 
+
+ESYNet provides another switch methods which is called `Ring` for the topolgy 
+with ring. The packets on the ring are switched as wormhole switch method. If 
+they arrive the destination, they can be forwarded to network interface as 
+wormhole switch method as well. However, the packets from network interface 
+must wait until there is enough space to accept the packets on the ring. For 
+eaxmple, a new packet from a network interface has 5 flits. Such a packet is 
+blocked in the input buffer of physical port 0 until the input buffer in the 
+next router has 5 free entries. Then, the new packet can get grant and the 
+router forwards the packet into the ring. The router gets the number of free 
+entires in the input buffer of neighbor router by credit, as seen 
+[Flow Control](#Flow Control).
+
+### Flow Control
+
+ESYNet provides credit-based flow control. Credit means the free slots in the 
+input buffers of neighbor routers. The credit value is hold in the output 
+ports. Each virtual channel has their own credit value. 
+
+The initialization value of credit is as same as the size of input buffer. 
+When the router sends out one flit to its neighbor, credit decreases by 1 
+because the delivered flit wil occupy one entry in the buffer. When the 
+neighbor router moves one flit from the input port to the output port, the 
+neighbor router generates one `CREDIT` event with the new credit value because 
+the delivered flit will free one entry in the buffer.
+
+Credit is used in several places in the pipeline. First, credit is used by 
+congestion-awared routing algorithm, like DyXY. In DyXY, packets goes to NE, 
+NW, SE and SW have two possible directions. The direction with larger credit is 
+select because the direction has less congestion.
+
+Second, during switch arbitration, credit is used to check whether there is 
+enough free slot in the neighbor router to accept a new flit. If there is only
+1 virtual channel in the input port in the neighbor router, flits are blocked 
+if the credit is 0. If there are more than 1 virtual channels in input ports in 
+the neighbor router, the flits assigned to the virtual channel with credit 
+value of 0 are skipped during switch arbitration and flits assigned to other 
+virtual channel can still deliver through the crossbar and the link.
+
+Third, during virtual channel allocation, credit is used to block the packets 
+from network interface if there is not enough free slots in the ring. To avoid 
+deadlock, packets cannot be injected into the ring unless there is enough space 
+to accept the whole packets. Only if the credit value is larger than or equal 
+to the size of a new packet from network interface, the packet can get grant. 
+
+### Power Module
+
+`EsynetRouter` also provides a power unit based on Orion 2.0. The power unit 
+accumlates the energy consumption during the simulation. At the end of 
+simulation, the power consumption is calculated by diving the energy 
+consumption with simulation time.
+
+ESYNet accumulates five different events, including writing input buffer, 
+reading input buffer, crossbar traversal, link traversal and arbitration. The 
+power consumption is calculated by the formula `$E = \alpha C V^2$`. 
+`C` and `V` is constant value related to technology and circuit architecture. 
+It is not suppest to change the `C` and `V` defined in `esynet_global.h`. 
+`\alpha` is calculated by compare the signal with previous time. One changed 
+signal leads to a piece of power consumption, otherwise, signal consumpts no 
+energy. 
+
