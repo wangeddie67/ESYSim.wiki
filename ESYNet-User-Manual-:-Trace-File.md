@@ -48,7 +48,7 @@ During the simulation, except the events driving the simulation (EVG, ROUTER, WI
 - ET_ASSIGN_END. Clear virtual channel allocation grant. The source and destination of the event specify the released grant from input to output ports. The flit of the event is empty. See `EsynetRouter::flitOutbuffer`.
 - ET_VC_STATE. The status of one virtual channel changes. The source and destination of the event are the same, which specify the virtual channel. The field of the source NI and the destination NI in the flit is used to store the old status and new status, respectively.  See `EsynetRouter::receiveFlit`, `EsynetRouter::routingDecision`, `EsynetRouter::vcArbitration`, `EsynetRouter::swArbitration`, and `EsynetRouter::flitOutbuffer`
 
-Event queue pops these events out from the event queue and generates event trace items by copying necessary fields from the event structure to the event trace item. Then, the generated event trace items are written to the event trace file. See [Event-Handler-Flow](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Handler-Flow) for more information.
+Event queue pops these events out from the event queue and generates event trace items by copying necessary fields from the event structure to the event trace item. Then, the generated event trace items are written to the event trace file. See [Event Handler Flow](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Handler-Flow) for more information.
 
 ## Output Event Trace
 
