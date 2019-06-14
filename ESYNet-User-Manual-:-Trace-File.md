@@ -5,6 +5,10 @@ ESYSim provides a general interface `EsyDataItemIStream` and `EsyDataItemOStream
 - [Event Trace File](#Event-Trace-File)
 - [Benchmark Trace File](#Benchmark-Trace-File)
 
+# Event Trace File
+
+The event trace file records the injected packets in the order of injection time. The network generator reads a benchmark trace file and injects packets for each item. The event queue writes a benchmark trace file.
+
 ### Output Event Trace
 
 Event queeu can generate the event trace to record all flit movement and status 
@@ -39,7 +43,9 @@ can be found in destruction function `EsynetEventQueue::~EsynetEventQueue`.
 
 # Benchmark Trace File
 
-The benchmark trace file records the injected packets in the order of injection time. The network generator reads a benchmark trace file and injects packets for each item. The event queue writes a benchmark trace file.
+The benchmark trace file records the injected packets in the order of injection time. The benchmark trace file can be used to rebuild the same traffic pattern for different simulation. Moreover, VisualNoC can analyze the feature of traffic based on the benchmark trace file.
+
+The network generator reads a benchmark trace file and injects packets for each item. The event queue writes a benchmark trace file.
 
 ## Item Format
 
