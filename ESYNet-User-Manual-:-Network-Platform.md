@@ -1,154 +1,70 @@
-ESYNet collects all the routers and NIs into a network platform. The features are as below:
-* The network platform defines the network topology. 
-* One router or NI cannot directly access another router or NI. All the routers and NIs can be accessed only within the network platform. Thus, the network platform also takes the responsibility to propagate information between routers and NIs.
-* The network platform is also the only simulation components recognized by the event queue, so network platform calls correct routers or NIs to handle the event further. 
-* Network performance counter.
+## Network Platform
 
-ESYNet provides `EsynetFoundation` for the network platform, which is defined and implemented in `esynet_foundation.h` and `esynet_foundation.cc`. `EsynetFoundation` is one of the inherit class from `EsynetSimBaseUnit`.
-This chapter provides an introduction to the network platform.
-* [Configure Network Topology](#Configure-Network-Topology)
-* [Create Network Platform](#Create-Network-Platform)
-* [Event Handler](#Event-Handler)
-* [Performance Counter](#Performance-Counter)
-* [Information Propagation](#Information-Propagation)
+ESYNet provides `EsynetFoundation` as the network platform. The network 
+platform collects routers and NIs in the network. In the construction function 
+`EsynetFoundation::EsynetFoundation`, routers and NIs are built according the 
+network configuration `EsynetConfig`. Configuration can be specified by either 
+options or a network configuration file.
 
-# Configure Network Topology
+Routers are stored in STL vector `EsynetFoundation::m_router_list` and NIs are 
+stored in STL vector `EsynetFoundation::m_ni_list`. The index in the vector is 
+the id of the router or the NI. If one variable presents the id of both router 
+and NI, the NIs are labeled after routers. For example, for 4x4 network, 0-15 
+present routers and 16-31 present NIs.
 
-There are two ways to specified the network topology. The first way is to specify a regular topology (Torus) by the command line. The second way is to specify any topology by the network configuration file.
+The event queue calles `EsynetFoundation` to handle events. Event queue 
+provides different founds to handle different events.
+- `EsynetFoundation::receiveEvgMessage` handles `EVG` events. This function 
+calls the NI specified by `EsynetEvent::srcId` to inject one packet. If the 
+`EVG` event does not specified packet id, this function assignes one to the new 
+packets. Moreover, the packet generator only specifies the source and 
+destination NI but routers forward packets according to the source and 
+destination router. This function does such transform. 
+- `EsynetFoundation::receiveRouterMessage` handles `ROUTER` events. This 
+function calls the routers and NIs to perform pipeline operation. If the 
+pipeline period specified by `ROUTER` event is 1.0, all NIs are called to 
+perform pipeline. The routers with the pipeline period of 1.0 are called as 
+well. Meanwhile, packet generator, statistics unit, and information propagation 
+are called. If the pipeline period specified by `ROUTER` event is not 1.0, only 
+the rouers with the same pipeline period as `ROUTER` event are called.
+- `EsynetFoundation::receiveWireMessage` handles `WIRE` events. This function 
+calls the router or NI specified by `EsynetEvent::desId` to inject the flit in 
+`EsynetEvent::flit`. Meanwhile, this function calls the router or NI specified 
+by `EsynetEvent::srcId` to clear the status of link. `EsynetEvent::srcId` and 
+`EsynetEvent::desId` encodes the id of routers and NIs in one variable.
+- `EsynetFoundation::receiveCreditMessage` handles `CREDIT` events. This 
+function calls the router or NI specified by `EsynetEvent::desId` to set the 
+credit specified by `EsynetFlit::flitId` of `EsynetEvent::flit`.
+`EsynetEvent::srcId` and `EsynetEvent::desId` encodes the id of routers and NIs 
+in one variable.
+- `EsynetFoundation::generateNIReadEvent` handles `NIREAD` events. This 
+function calls the NI specified by `EsynetEvent::srcId` to accept one packet.
 
-## Configure regular network topology by command line
+Network platform also provides the traffic generator 
+`EsynetFoundation::m_packet_generator` to generate new packets according 
+traffic profiles specifed by options or the benchmark trace file. The traffic 
+generator is called only once every cycle so that packets can be injected in 
+the correct time. 
 
-Following command line options work on defining Torus topology:
-* `-router_num <int>`. This option specifies the total number of routers in the NoC. 
-* `-array_size <int list>`. This option specifies the size of network in two axis. The first and second value corresponds to X and Y axis. 
-* `-phy_number <int>`. This option specifies the number of physical channels for each router. 
-* `-vc_number <int>`. This option specifies the number of virtual channels for each physical channel.
-* `-in_buffer_size <int>`. This option specifies the number of entries for each input buffer.
-* `-out_buffer_size <int>`. This option specifies the number of entries for each output buffer.
-* `-data_path_width <int>`. This option specifies the width of data path in bit. It is used by fault injection and error correction code.
-* `-link_length <int>`. This option specifies the length of wires between routers in um. It is used to calculate power.
-* `-ni_buffer_size <int>`. This option specifies the number of entries in NI.
+Network platform also provides the statistics unit 
+`EsynetFoundation::m_statistic` to control latency and throughput measure 
+procedure. The statistics unit counts the injected and accepted packets every 
+cycle and updates the measurement status. See [](). 
 
-The routers are arranged into 2D matrix regularly. X axis demonates the direction from west to east; Y axis demonates the direction from north to south. The id of routers increases from left to right firstly and from top to bottom secondly.
+Esynet emplies several hierarchy statistics unit. Each router and NI has their 
+own statistics unit. Power module for each router also has statistics 
+variables. When the simulation finish, the statistics unit of network platform 
+collects the statistics variables from routers, NIs and power modules to get 
+the statistics result for the entire network. 
+`EsynetFoundation::simulationResults` collects statistics results and print 
+results to standard output. 
 
-All the routers and NIs share the exactly same configuration, includes the number of physical channels, the number of virtual channels, the size of input buffers, and the size of output buffers. Each router has one NI connected to physical channel 0. physical channel 1-4 are assigned to north, south, west and east direction respectively. If there are more physical channels, they are arranged in the same loop. For example, if a router has 7 physical channels, physical channel 0 is assigned to NI; physical channel 1 and 5 are assigned to north; physical channel 2 and 6 are assigned to south; physical channel 3 is assigned to west; physical channel 4 is assigned to east.
+Because Esynet does not provides global pointers of routers and NIs, which 
+means one router or NI cannot access another router or NI directly. The 
+information propagation between routers and NIs must be handled by network 
+platform. `EsynetFoundation::informationPropagate` is used to copy variables 
+from one router or NI to another router or NI. Currently, this function is 
+empty. The major concern of such design lies that users should have a intuitive 
+way to find out how much information are delivered between routers and NIs and 
+how much hardware overhead to propagate such information.
 
-As seen in the command line options, the connection between routers and NIs are not specified by option but built by the simulator.
-
-## Configure network topology by network configurtion file.
-
-The network configuration file is generated by the visualization tool, VisualNoC. Also, the network configuration file can be edited by user because they are organized in XML format. The visualilization tool is strongly suggested because the complexity. See also [network configuration file]() to understand the file structure.
-
-The network configuration file is specified by following command line options:
-* `-network_cfg_file_enable`. If this option appears, the network configuration file is used.
-* `-router_cfg_file_name <string>`. This option specifies the network configuration file. It is only valid if `-network_cfg_file_enable` is used.
-* `-data_path_width <int>`. This option specifies the width of data path in bit. It is used by fault injection and error correction code.
-* `-link_length <int>`. This option specifies the length of wires between routers in um. It is used to calculate power.
-* `-ni_buffer_size <int>`. This option specifies the number of entries in NI.
-
-The major feature of network configuration file lies that network configuration file can describe the different configuration of each router and NI. The connection is defined by the neighbor router and neighbor physical port of each output port.
-
-# Create Network Platform
-
-`EsynetFoundation` provides to list to store the simulation components of Routers and NIs. Network foundation does not provide simulation components for links because the link has been abstracted to the `WIRE` event. The status of links are stored in the connected output ports.
-```C++
-std::vector< EsynetRouter > m_router_list;
-std::vector< EsynetNI > m_ni_list;
-```
-
-The routers and NI is build in the construction function of `EsynetFoundation`. The topology is specified by [`EsyNetworkCfg`]().
-```C++
-EsynetFoundation(EsyNetworkCfg * network_cfg, EsynetConfig * argument_cfg);
-```
-
-`EsyNetworkCfg` can come from two sources because the network can be configured in two ways. If the network is configured by command line options, `EsyNetworkCfg` is built in `main` function. If the network is configured by network configuration file, `EsyNetworkCfg` can directly read and parse the network configuration file in XML format.
-
-# Event Handler
-
-`EsynetFoundation` is the only simulation component recoganized by the event queue. The event queue calls `EventHandler` method to handle the event. See [event queue](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#Event-Queue) for more information.
-```C++
-void eventHandler(double time, const EsynetMessEvent & mess);
-```
-
-`eventHandler` calls 5 methods to handle specified events. 
-* `receiveEvgMessage` handles `EVG` event. 
-* `receiveRouterMessage` handles `ROUTER` event. 
-* `receiveWireMessage` handles `WIRE` event. 
-* `receiveCreditMessage` handles `CREDIT` event. 
-* `receiveNiReadMessage` handles `NIREAD` event.
-See [events in ESYNet](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine#events-in-esynet) for more information.
-
-# Performance Counter
-
-Esynet utilizes a hierarchy performance counter system. Each router and NI has its own performance counters, which are stored in `EsynetRouterStatistic` and `EsynetNIStatistic`. The variables are updated when routers and NIs handle events.
-
-Esynet also provides performance counter for the latency and through measure, which are stored in `EsynetFoundationStatistic`. The variables are update in `updateStatistic`.
-
-When the simulation finishes, the performance counters of routers and NIs are collected in `simulationResults` to get the performance counters of the whole entire NoC. `simulationResults` also prints the statistics result out.
-
-## Performance counter list
-
-`EsynetRouterStatistic` provides following performance counter.
-
-| Counter | Type | Note |
-| ------- | ---- | ---- |
-| `m_injected_packet`   | `long`   | Counter of injected packets.   |
-| `m_inject_start_time` | `double` | Time of first injected packet. |
-| `m_inject_stop_time`  | `double` | Time of last injected packet.  |
-| `m_accepted_packet`   | `long`   | Counter of accpted packets.    |
-| `m_accept_start_time` | `double` | Time of first accepted packet. | 
-| `m_accept_stop_time`  | `double` | Time of last accepted packet.  |
-| `m_e2e_total_delay`   | `double` | Total end-to-end delay in cycle.   |
-| `m_e2e_max_delay`     | `double` | Maximum end-to-end delay in cycle. |
-| `m_accept_mark_packet` | `long` | Counter of accepted packets with marked for latency measurement. |
-| `m_total_mark_delay`   | `double` | Total delay of accepted packets with marked for latency measurement. |
-| `m_throughput_measure_start_packet` | `long` | Counter of injected packets before throughput measurement start. |
-| `m_throughput_measure_stop_packet`  | `long` | Counter of injected packets before throughput measurement finished. |
-| `m_throughput_measure_start_time` | `double ` | Time of throughput measurement start.    |
-| `m_throughput_measure_stop_time`  | `double ` | Time of throughput measurement finished. |
-
-But these counter are not the finial statistic variables which need further calculation.
-* Throughput is defined as the average injected packets during the measurement period.
-```C++
-double throughput_measure_cycle = m_statistic.throughputMeasureStopTime() - m_statistic.throughputMeasureStartTime();
-long throughput_measure_packet = m_statistic.throughputMeasureStopPacket() - m_statistic.throughputMeasureStartPacket();
-double throughput_measure = 0.0;
-if ( throughput_measure_cycle > 0 )
-{
-    throughput_measure = throughput_measure_packet / throughput_measure_cycle;
-}
-```
-* Latency is defined as the average latency of packets injected during the measurement period.
-```C++
-double average_latency = 0.0;
-if ( m_statistic.acceptMarkPacket() > 0 )
-{
-    average_latency = m_statistic.totalMarkDelay() / m_statistic.acceptMarkPacket();
-}
-```
-* Deliver rate is defined as the ratio of non-drop packets and all injected packets.
-* Average end-to-end delay.
-
-## Throughput measurement and latency measurement
-
-The throughput and latency are most important satistics variables for NoC performance. Roughly, the throughput can be calculated by the number of ejected packets divides the simulation time, and the latency can be calculated by average the latency of all ejected packets. 
-
-However, to get accurate throughput and latency, not all the packets should be counted. Except the latency on the pathes (router pipeline and link delay), the latency and throughput strongly depends on the congestion introduced by the on-the-fly packets. During a simulation, the amount of on-the-fly packets can be divided into 3 phases. The first phase is called warm-up phase, during which the packets in the NoC accumlate because more and more packets are injected into the network but most of them have not received the destination. The second phase is called stable phase, during which the amount of packets in the NoC fluctuates. During the stable phase, the number of injected packets and the number of ejected packets flow the same tend. The last phase is called retired phase which occurs after all the packets have been injected. During retired phase, packets are ejected from the network and no packet is injected. The number of on-the-fly packets drops.
-
-Therefore, the latency measured in the warmup phase and the retired phase is lower than the latency measured in the stable phase because the latency introduced by congestion is lower. The measurement should only work on the stable phase. ESYNet provides several options to control the measurement.
-* `-injected_packet <int>`. This option specifies the total number of injected packets. Simulations stop generating packets after reaching the number. Simulations finish after all these packets have been ejected.
-* `-warmup_packet <int>`. This option specifies the number of packets should be ignored in warming phase. 
-* `-latency_measure_packet <int>`. This option specifies the number of packets for latency measurement. If value is -1, all the packets after warm-up phase are counted.
-* `-throughput_measure_packet <int>`. This option specifies the number of packets for throughput measurement. If value is -1, all the packets after warm-up phase are counted.
-
-After the simulation starts, simulation enters warm-up phase at first. Then, simulation platform counters injected packets. If the number of injected packets is higher than or equal to `-warmup_packet`, measurement starts. 
-
-For latency, simulation platform marks as many packets as `-latency_measure_packet` when these packets are injected into the network. The latency of these packets are used to calculate average latency. The mark packets are selected when they inject into the network but not when they eject from the network so that the sample can be average among all the traffic. 
-
-For throughput, simulation platform counts the ejected packets. If the number of ejected packets is higher than or equal to `-throughput_measure_packet`, measurement finishes. The duration of the measurement and the number of packets ejected is recorded to calculate throughput.
-
-# Information Propagation
-
-Because `EsynetFoundation` is the only simulation components which can access all the routers and NIs free, `EsynetFoundation` provides `informationPropagate` methods to exchange informations between routers and NIs. For example, `informationPropagate` propagates faulty status of one router to its neighbors so that the fault-tolerant routing algorithm can turn the packets around the faulty router. 
-
-It would be very convenient if the simulation platform provides global variables to access routers and NIs so that one router can directly transmit information to another router. However, the convinence in programming hides the cost in hardware. Morevoer, the information propagation in NoC is expensive. Information propagation method needs the designer to transmit the information explicitly, which can highlight the cost of information transmission to the designer. 
