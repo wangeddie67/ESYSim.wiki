@@ -1,7 +1,7 @@
 ESYNet provides `EsynetNI` to module the network interface (NI). 
 
 - [Architecture](#Architecture)
-- [Function Flow](#Function Flow)
+- [Function Flow](#Function-Flow)
 
 # Architecture
 
