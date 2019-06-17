@@ -25,8 +25,8 @@ address for packets. ESYNet implements six traffic profiles as below.
 | Transpose1  | From NI (x,y) to NI (network size - 1 - y, network size - 1 -x). |
 | Transpose2  | From NI (x,y) to NI (y,x). |
 | Bitreversal | Destination NI id is the bit reversal of source NI id. |
-| Butterfly   | Get destination id by swaping the LSDB and MSB of source id. |
-| Shuffle     | Destination id is the right loop shift of source id. |
+| Butterfly   | Destination id is the right loop shift of source id.|
+| Shuffle     | Get destination id by swaping the LSDB and MSB of source id.  |
 
 Uniform rules works for all topologies because it does not depends on the 
 geometry transform. Other rules work on 2D mesh and torus topology which one 
