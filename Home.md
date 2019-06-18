@@ -15,13 +15,13 @@ ESYSim is a tool collection for many-core system simulation. It contains:
 
 # Installation
 
-At first, download the code from github. Then compile codes on your machine. ESYSim needs system environment as follow:
+First, download the code from github. Then compile codes on your machine. ESYSim needs system environment as follow:
 * All tools support Linux OS. ESYNet, VisualNoC and VisualArch also supports Window OS.
 * gcc/g++ compiler;
 * Qt5 and above;
 * python.
 
-The components are compiled separately. Please enter following folder in following order and run `make` command.
+The components are compiled separately. Please enter the following folder in the given order and run `make` command.
 * Compile ESYAlpha
 ```shell
 cd $ESYSIM_ROOT/esyalpha
@@ -67,9 +67,9 @@ Detail documents for all tools:
 
 The whole project can trace back to 2013 when our research team got Simplescalar and Popnet.
 
-In 2014, VisualNoC, one of the major components, was developed to debug the fault-tolerant routing algorithm. It is the first simulator project named separately.
+In 2014, VisualNoC, one of the major components, was developed to debug the fault-tolerant routing algorithms. It is the first developed simulator.
 
-By 2015, our team has made much modification on Simplescalar and Popnet. Meanwhile, we have developed one simulator used to study Mapping Algorithm. Moreover, VisualNoC works quite well after several iterations. Thus, in 2015, the ESYSim project is raised to organize all the simulator projects in our group. ESY is Chinese pronounce of the room number of our servers. ESYSim project contains four major port: esyalpha, esynet, esymap, and visualnoc.
+By 2015, our team made many modifications on Simplescalar and Popnet. Meanwhile, we developed one simulator used to study the Mapping Algorithms. In this period, VisualNoC became mature enough after several iterations. Thus, in 2015, the ESYSim project is raised to organize all the simulator projects in our group. ESY is the Chinese pronounce of the room number of our servers. ESYSim project contains four major parts: esyalpha, esynet, esymap, and visualnoc.
 
 In 2016, VisualNoC joined university booth in DATE2016 in Dresden, Germany, and DAC2016 in Austin, USA.
 
@@ -79,8 +79,8 @@ In 2017, ESYSim was extended from software to hardware as well as from NoC to Ma
 
 At first, to response the intellectual property, we would like to thank the developers of SimpleScalar and Popnet, which is the foundation of ESYSim. We also thanks open-source project TinyXML and Qwt, which is also used in ESYSim.
 
-We want to thank our former members who have contributed their intelligent, creative and hard work to this project. In the order of their grade: Hui Dong (2012), Tingbin Chu (2012), Xiaofan Zhang (2013), Yang Huang (2014), Xinxin Lin (2014). We wish them an excellent career and a beautiful life.
+We want to thank our former members who have contributed their intelligent, creativity and hard work to this project. In the order of their graduations: Hui Dong (2012), Tingbin Chu (2012), Xiaofan Zhang (2013), Yang Huang (2014), Xinxin Lin (2014). We wish them an excellent career and a beautiful life.
 
-We would like to thank Dr. Huang from UESTC, China. The project would not exist without his support. It is not common to support a project purely about the simulator. 
+We would like to thank Dr. Huang from UESTC, China. The project would not be existed without his support. It is not common to support a project which is mainly focused on developing a simulator. 
 
-We also would like to thank Prof. Axel Jantsch from TU Wien and Prof. Masoumeh Ebrahimi from KTH. They have given us valuable suggestions.  
+We also would like to thank Prof. Axel Jantsch from TU Wien and Prof. Masoumeh Ebrahimi from KTH. They have given us valuable suggestions to develop the simulators.  
