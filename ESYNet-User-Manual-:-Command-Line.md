@@ -27,7 +27,7 @@ These options are used to specify the topology, routing algorithm, and switch me
 -arbiter [Random|RR|Matrix]
 -switch [Wormhole|Ring]
 -ni_buffer_size <integar>
--ni_read_ready <integar>
+-ni_interrupt_delay <integar>
 -network_cfg_file_enable
 -network_cfg_out_file_enable
 -network_cfg_file_name <file_path_without_extension>
