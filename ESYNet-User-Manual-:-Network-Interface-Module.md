@@ -23,3 +23,47 @@ The latency of one packet covers from the time when the packet is injected into 
 
 # Function Flow
 
+This section describes the function of the NI module briefly to help users to understand and code.
+
+## Handle EVG event
+
+`EsynetNI::injectPacket` is the entry to handle EVG event. The function receives the head flit provided by the event structure. 
+- Generate flits for the new packet. The first flit or the only flit is marked as the head flit. The last flit is marked as the tail flit.
+- Generate ET_PACKET_INJECT event. The source and destination address store the NI address.
+- Increase the counter of injected packets, and update the start and stop time of injection.
+
+## Handle WIRE event
+
+`EsynetNI::receiveFlit` is the entry to handle WIRE event (to receive flit). The function receives the delivered flit. There are two different flows whether NI interruption is enabled.
+
+If the NI interruption is disabled (option `-ni_interrupt_delay` is 0), the received flit is accepted directly without through the ejection queue.
+- Update credit to the connected port. The credit value is forced to 10 if the NI interrupt is disabled.
+- If the last flit of the packet is received, generate ET_PACKET_ACCEPT event. The source and destination address store the NI address. The flit structure stores the last flit. Store the event in both the event queue and the acception list. The network platform can get accepted packets by accessing the acception list.
+- If the flit reaches a wrong destination, ignore the flit. Thus, the count of injected packets and accepted packets does not match if there are packets which are delivered to the wrong destination.
+- Increase the counter of accepted packets, and update the start and stop time of acception.
+
+If the NI interruption is enabled (option `-ni_interrupt_delay` is greater than 0), the received flit is injected into the ejection queue.
+- Push flit into the ejection queue.
+- Update credit to the connected port. The credit value is the actual number of free entries in the ejection queue.
+- If the last flit of the packet is received, raise NI interruption by generating NIREAD event. The response time of the new NIREAD event is the sum of the current time and the delay of NI interruption.
+
+## Handle CREDIT event
+
+`EsynetNI::receiveCredit` is the entry to handle CREDIT event. The function receives the virtual channel and the credit value. The function sets the credit value of the specified virtual channel. The credit value is used by the flow control.
+
+## Handle ROUTER event
+
+`EsynetNI::niSimPipeline` is the entry to handle ROUTER event.
+
+- If the injection queue is not empty, send out the first flit in the injection queue. The topology configuration determines the destination port of the packet. The destination virtual channel is forced to 0. Flow control should also be considered. If the credit value is 0, block flit in the injection queue.
+
+## Handle NIREAD event
+
+`EsynetNI::receiveNiInterrupt` is the entry to handle NIREAD event. The function simulates the interrupt handler function to receive a whole function. 
+
+- Loop the ejection queue to get a complete packet.
+- Generate ET_PACKET_ACCEPT event. The source and destination address store the NI address. The flit structure stores the last flit. Store the event in both the event queue and the acception list. The network platform can get accepted packets by accessing the acception list.
+- If the flit reaches a wrong destination, ignore the flit. Thus, the count of injected packets and accepted packets does not match if there are packets which are delivered to the wrong destination.
+- Increase the counter of accepted packets, and update the start and stop time of acception.
+- Update credit to the connected port. The credit value is the actual number of free entries in the ejection queue.
+
