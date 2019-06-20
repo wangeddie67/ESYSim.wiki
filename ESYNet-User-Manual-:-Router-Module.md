@@ -1,5 +1,3 @@
-## Router Module
-
 ESYNet provides `EsynetRouter` to model a traditional 5-stage pipeline router.
 
 - [Router Architecture](#Router-Architecture)
@@ -9,30 +7,18 @@ ESYNet provides `EsynetRouter` to model a traditional 5-stage pipeline router.
 - [Power Model](#Power-Model)
 - [Function Flow](#Function-Flow)
 
-### Router Architecture
+# Router Architecture
 
-`EsynetRouter` has several input and output physical channels. The number of 
-input ports and output ports are same. The number of physical ports can be 
-specified by option `-phy_number` or by a network configuration file. 
-`EsynetRouter` provides two STL vector to store input and output ports, 
-`EsynetRouter::m_input_port` and `EsynetRouter::m_output_port`. 
+The data path of a router can be described as input channels and output channels connected by a crossbar. Flits can be forwarded from any input ports to any output ports. The number of input ports and output ports is the same, and they are specified by option `-phy_number` or by a network configuration file. 
 
-Input ports have several virtual channels. The number of virtual channels for 
-one physical channel can be specified by option `-vc_number` or a network 
-configuration file. By default, each physical channel has one virtual channel.
-Input virtual channel holds a input buffer. The size of input buffer can also 
-be specified by option `-in_buffer_size` or a network configuration file. 
+Input ports have several virtual channels. The number of virtual channels for one physical channel can be specified by option `-vc_number` or a network configuration file. By default, each physical channel has one virtual channel. In some content, the default configuration is called no virtual channel as well.
 
-Output ports does not have virtual channels. The output port can also have a 
-buffer specified by `-out_buffer_size` or a network configuration files. But, 
-the output buffer are not used currently. Output ports also hold the status of 
-the connected link.
+Input virtual channel holds an input buffer. The size of the input buffer can also be specified by option `-in_buffer_size` or a network configuration file. 
 
-Each router has one crossbar to deliver packets between input ports and output 
-ports. The size of the crossbar is determined by the physical channel. Thus, 
-only one virtual channel from one physical channel can occupy the crossbar.
+Output ports do not have virtual channels. The output port can also have a 
+buffer specified by `-out_buffer_size` or a network configuration files. However, the output buffers are not used currently as the result of switching method and flow control method. Output ports also hold the status of the connecting link.
 
-`EsynetRouter` provides a statistics unit which is empty currently. 
+Each router has one crossbar to deliver packets between input ports and output ports. The size of the crossbar is determined by the physical channels or the total number of input virtual channels, which is selected by option. If the size of the crossbar is the same as the number of physical channels, only one virtual channel from each physical channel can occupy the crossbar. Otherwise, all virtual channels from all physical channels have the opportunity to occupy the crossbar.
 
 ### Pipeline
 
