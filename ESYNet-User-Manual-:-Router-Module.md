@@ -9,6 +9,8 @@ ESYNet provides `EsynetRouter` to model a traditional 5-stage pipeline router.
 
 # Router Architecture
 
+## Data Path
+
 The data path of a router can be described as input channels and output channels connected by a crossbar. Flits can be forwarded from any input ports to any output ports. The number of input ports and output ports is the same, and they are specified by option `-phy_number` or by a network configuration file. 
 
 Input ports have several virtual channels. The number of virtual channels for one physical channel can be specified by option `-vc_number` or a network configuration file. By default, each physical channel has one virtual channel. In some content, the default configuration is called no virtual channel as well.
@@ -20,31 +22,19 @@ buffer specified by `-out_buffer_size` or a network configuration files. However
 
 Each router has one crossbar to deliver packets between input ports and output ports. The size of the crossbar is determined by the physical channels or the total number of input virtual channels, which is selected by option. If the size of the crossbar is the same as the number of physical channels, only one virtual channel from each physical channel can occupy the crossbar. Otherwise, all virtual channels from all physical channels have the opportunity to occupy the crossbar.
 
-### Pipeline
+## Control Path
 
-`EsynetRouter` describes a tranditional 5-stage pipeline router. When one flit 
-is accepted by the router, the flit is stored into the input buffer. When the 
-flit reaches the head of input buffer, it needs 5-step before the flit leaves 
-the network. The status of pipeline is presented by the status of input virtual 
-channel `esynet::EsynetVCStatus`.
+The control path is also called pipeline in many contents. The router pipeline covers the procedure for one packet from the input buffer to one output port. `EsynetRouter` describes a traditional 5-stage pipeline router. The flit is pushed into the input buffer when the flit is received by one router. The pipeline starts when the head flit arrives at the top of the input buffer. Then, the packet goes through 5 steps, includes routing calculation (RC), virtual channel allocation (VC), switch arbitration (SA), switch traversal (ST), and link traversal (LT). After that, the packet has been sent out. Each step is seen as one stage in the pipeline. For wormhole switch method, the head flit needs to go through all 5 steps, while the body and tail flit only go through SA, SW, and LT steps.
 
-The initializattion status of one virtual channel is `esynet::VCS_INIT`. When 
-the head flit arrives at the top of input buffer, the status changes to 
-`esynet::VCS_ROUTING`. 7
+Routing calculation (RC) calculates the forward direction of the packets, which is presented by the next-stage router and the virtual channel. One packet can require more than one direction. For example, one packet can require two different next-stage routers; or one packet can require two different virtual channels of the same next-stage router.
 
-`EsynetRouter::routingDecision` calculates the forward direction (next-stage 
-router and virtual channel) for all virtual channel with status of 
-`esynet::VCS_INIT`. This stage is called *Routing Calculation* (RC). Then the 
-status changes to `esynet::VCS_VC_AB`.
+Virtual channel allocation (VA) assigns the packets with one virtual channel in *the next-stage router*. To clear understand VA and distinguish between VA and SA, please keep in mind that VA allocates the virtual channels in the *next-stage router*. The arbitration procedure has two steps. In the first step, the virtual channels in the next-stage router provide a grant to the packet to show which packet can be assigned. In the second step, the packet selects one grant if it receives multiple grants. If one packet only requires one forward direction by RC, the second step are not useful.
 
-`esynet::VCS_VC_AB`
+Switch arbitration (SA) selects one flit to occupy the crossbar and the output port. If the size of the crossbar is as same as the number of physical ports, SA needs two steps. The first step selects one virtual channel from all assigned virtual channel of one port. The second step selects one input ports from all port requiring the same next-stage router. If the size of the crossbar is as same as the number of all virtual channels, SA only needs one step to selects one virtual channel from the virtual channels requiring the same next-stage router.
 
-`esynet::VCS_SW_AB`
+The flit with the grant from SA delivers through the crossbar during switch traversal (ST) stage. In link traversal (LT) stage, the flit in the output port delivers to the output link.
 
-`esynet::VCS_SW_TR`
-
-`EsynetRouter::routerSimPipeline` call the function of each stage to perform 
-the pipeline. 
+Please see []() for the details of the implement.
 
 ### Routing Algorithm
 
