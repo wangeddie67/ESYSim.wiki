@@ -2,6 +2,13 @@
 
 ESYNet provides `EsynetRouter` to model a traditional 5-stage pipeline router.
 
+- [Router Architecture](#Router-Architecture)
+- [Pipeline](#Pipeline)
+- [Routing Algorithm](#Routing-Algorithm)
+- [Arbiter](#Arbiter)
+- [Power Model](#Power-Model)
+- [Function Flow](#Function-Flow)
+
 ### Router Architecture
 
 `EsynetRouter` has several input and output physical channels. The number of 
