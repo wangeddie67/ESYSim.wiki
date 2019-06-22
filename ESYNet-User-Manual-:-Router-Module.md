@@ -103,29 +103,19 @@ DyXY is not a deadlock-free routing algorithm naturally. To avoid deadlock, the 
 
 See `EsynetRouter::algorithmDyXY`.
 
-#### Diamension Mesh 
+### Dimension Mesh 
 
-Diamension mesh routing algorithm (option `-routing_alg` is `DiaMesh`) is the 
-extension of XY routing algorithm. Packets are move along each axis until the 
-router with same index on the axis.  Packets can be assigned to all virtual 
-channels.
+Dimension mesh routing algorithm (option `-routing_alg` is `DiaMesh`) is the extension of the XY routing algorithm. Packets are move along each axis until the router with the same index on the axis.  Packets can be assigned to all virtual channels.
+
+Take the packet from router 0 to router 27 in 4x4x4 mesh network as an example. The coordinate of the source and destination router is (0,0,0) and (3,2,1), respectively. The first number in the tuple is the index on axis 0, and so on. The packet starts from the router (0,0,0), and move along the axis 0 to the router 
+(3,0,0). Then, the packet turns to axis 1, and move to the router (3,2,0). At last, the packet turns to axis 2, and move to the router (3,2,1).
+
 See `EsynetRouter::algorithmDiaMesh`.
 
-Take the packet from router 0 to router 27 in 4x4x4 mesh network as example. 
-The coordinate of the source and destination router is (0,0,0) and (3,2,1) 
-respectively. The first number in the turple is the index on axis 0, and so on. 
-The packet starts from router (0,0,0), and move along the axis 0 to router 
-(3,0,0). Then, the packet turns to axis 1, and move to router (3,2,0). At last, 
-the packet turns to axis 2, and move to router (3,2,1).
+#### Dimension Torus
 
-#### Diamension Torus
+Dimension torus routing algorithm (option `-routing_alg` is `DiaTorus`) is the extension of TXY routing algorithm. Similarly to the dimension mesh routing algorithm, packets are move along each axis until the router with the same index on the axis. Packets can select the direction on axis with shorter distance because torus topology is formed by the rings on axes.  Packets can be assigned to all virtual channels.
 
-Diamension torus routing algorithm (option `-routing_alg` is `DiaTorus`) is the 
-extension of TXY routing algorithm. Similarly with diamension mesh routing 
-algorithm, Packets are move along each axis until the router with same index on 
-the axis. The difference lies in that axis, packets can select the direction on
-axis with shorter distance because torus topology provides the links between 
-the routers on both boundary.  Packets can be assigned to all virtual channels.
 See `EsynetRouter::algorithmDiaTorus`.
 
 #### Table-based
