@@ -34,9 +34,9 @@ Switch arbitration (SA) selects one flit to occupy the crossbar and the output p
 
 The flit with the grant from SA delivers through the crossbar during switch traversal (ST) stage. In link traversal (LT) stage, the flit in the output port delivers to the output link.
 
-Please see []() for the details of the implement.
+Please see []() for the details of the implementation.
 
-### Routing Algorithm
+# Routing Algorithm
 
 `EsynetRouter` provides the pointer to the function of routing algorithm. These 
 functions must follow the same declartion format as a member of `EsynetRouter`.
