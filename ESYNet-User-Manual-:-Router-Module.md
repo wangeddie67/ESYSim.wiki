@@ -47,7 +47,11 @@ The routing algorithm determines the output port and the virtual channel in the 
 
 The forward directions are stored by `EsynetRouter::addRouting`. If the routing decisions have not been registered by `EsynetRouter::addRouting`, the packet cannot be forward.
 
-#### Single Ring
+## Built-in Routing Algorithms
+
+ESYNet provides famous and common routing algorithms for built-in topologies. The implied routing algorithm can be specified by option `-routing_alg`. Moreover, ESYNet provides the table-based routing algorithm to support deterministic routing algorithms for various topologies. 
+
+### Single Ring
 
 Single ring routing algorithm (option `-routing_alg` is `SingleRing`) only uses 
 one direction in the ring. Except the packets which have arrived at destination 
