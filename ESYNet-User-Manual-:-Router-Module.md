@@ -38,20 +38,15 @@ Please see []() for the details of the implementation.
 
 # Routing Algorithm
 
-`EsynetRouter` provides the pointer to the function of routing algorithm. These 
-functions must follow the same declartion format as a member of `EsynetRouter`.
+The routing algorithm provides the forward direction of one packet in the current router, which is a very hot topic in the field of NoC design. The routing algorithm needs the geometry information of the network, and the location of the source router, destination router as well as the current router. The routing algorithm is classified as a deterministic routing algorithm if the forward direction for the packets with the same source, destination, and current address. Moreover, to achieve better goals (e.g., congestion-aware, fault-aware), adaptive routing algorithm makes the decision not only based on the geometry and location but also based on the incoming direction, congestion status, faulty status, and even test status.
+
+`EsynetRouter` provides the pointer to the function of routing algorithms. These functions must follow the same declaration format as a member of `EsynetRouter`.
 ```c++
 void (EsynetRouter::*m_curr_algorithm)(long des, long src, long s_ph, long s_vc);
 ```
-The routing algorithm determines the output port and the virtual channel in 
-next router based on the source, destination and current router. Moreover, 
-the status of routers, the input virtual channel and physical channel can be 
-used in the routing algorithm. For eaxmple, DyXY routing algorithm uses credit 
-to select the direction with less congestion. 
+The routing algorithm determines the output port and the virtual channel in the next router based on the id of the source router, the destination router as well as the incoming direction. Because the routing algorithm function is the member function of the router module, the routing algorithm can get the id of the current router through the router module. Moreover, the routing algorithm can access the status of the current router by accessing the member variables. For example, DyXY routing algorithm uses credit value to select the direction with less congestion. 
 
-The routing decision are stored by `EsynetRouter::addRouting`. If the routing 
-decision are not registered by `EsynetRouter::addRouting`, the packet cannot be 
-forward.
+The forward directions are stored by `EsynetRouter::addRouting`. If the routing decisions have not been registered by `EsynetRouter::addRouting`, the packet cannot be forward.
 
 #### Single Ring
 
