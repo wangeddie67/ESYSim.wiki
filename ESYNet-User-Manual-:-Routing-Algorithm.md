@@ -82,7 +82,7 @@ See `EsynetRouter::algorithmDiaTorus`.
 # Table-based Routing Algorithm
 
 Table-based routing algorithm (option `-routing_alg` is `Table`) is used to define a deterministic routing algorithm for any topology.
-Each router holds a look-up table to present the routing algorithm. Giving the source router and the destination router, a unique forward direction can be found out from the table. 
+Each router holds a look-up table to present the routing algorithm. Giving the source NI and the destination NI, a unique forward direction can be found out from the table. 
 
 ## Routing Algorithm Look-up Table
 
@@ -90,20 +90,23 @@ Router module provides `EsynetRouter::m_routing_table` to store the look-up tabl
 ```C++
 std::vector< std::vector< std::pair< long, esynet::EsynetVC > > >
 ```
-The routing table has two levels of the index. The first level index is the destination router. Thus, the number of items in the routing table must be the same as the number of routers. In other words, each item in the routing table corresponds to one destination router. 
+The routing table has two levels of the index. The first level index is the destination NI. Thus, the number of items in the routing table must be the same as the number of NIs. In other words, each item in the routing table corresponds to one destination NI. 
 
-Each item can consist of several forward directions for different source address. Thus, the second level of the index is just the index of a vector. The source address to distinguish different forward addresses is filled in the `long` field. If there is only one forward direction, the `long` field should fill with `-1`.
+Each item can consist of several forward directions for different source NIs. Thus, the second level of the index is just the index of a vector. The source NI to distinguish different forward addresses is filled in the first field of STL pair. If there is only one forward direction, the field of source NI should be filled with `-1`.
 
 ## Routing Table File
 
 The routing table file used by the table-based routing algorithm is specified by option `-routing_table`. The routing table file is a text file. Each line in the text file presents one item in the routing table. Each line has the following fields:
 
 - The current router. Specify the current router of this line. It must be a valid router. This line is stored in the routing table of the specified router.
-- The destination router. It must be a valid router. This field is used as the first level index of the routing table.
-- The source router. If the forward direction is not related to the source router, this field can be `-1`. Otherwise, it must be a valid router. This field is used to distinguish the second level of the routing table.
+- The destination NI. It must be a valid NI. This field is used as the first level index of the routing table.
+- The source NI. If the forward direction is not related to the source NI, this field can be `-1`. Otherwise, it must be a valid router. This field is used to distinguish the second level of the routing table.
 - The output physical channel and the input virtual channel in the next router. These two fields are used to define the forward direction.
 
-The routing table field must address following rules. Otherwise, the simulator will fail.
-- One item must be written in one line and one line only has one item.
-- The current router of all lines must cover all routers so that all routers can build their own routing table.
-- The destination router of all lines with the same current router must cover all routers so that the destination address can index the routing table.
+The routing table field must address the following rules. Otherwise, the simulator will fail.
+- One item must be written in one line, and one line only has one item.
+- The current router of all lines must cover all routers so that all routers can build their routing table.
+- The destination NI of all lines with the same current router must cover all NI so that the destination NI can index the routing table.
+- Either there is only one line for the same current router and the destination NI with the source NI of `-1`, or the source NI of all lines with the same current router and destination NI covers all NI. Thus, the routing table can provide the forward direction for all packets.
+
+See `EsynetRouter::algorithmTable`.
