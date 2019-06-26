@@ -8,6 +8,9 @@ The routing algorithm determines the output port and the virtual channel in the 
 
 The forward directions are stored by `EsynetRouter::addRouting`. If the routing decisions have not been registered by `EsynetRouter::addRouting`, the packet cannot be forward.
 
+* [Built-in Routing Algorithm](#Built-in-Routing-Algorithm)
+* [Table-based Routing Algorithm](#Table-based-Routing-Algorithm)
+
 # Built-in Routing Algorithms
 
 ESYNet provides famous and common routing algorithms for built-in topologies. The implied routing algorithm can be specified by option `-routing_alg`. Moreover, ESYNet provides the table-based routing algorithm to support deterministic routing algorithms for various topologies. 
@@ -120,3 +123,4 @@ Here is an example of the routing table file. It is designed for a switch with 5
 0    4    -1    4    0
 ```
 
+# HOW TO
