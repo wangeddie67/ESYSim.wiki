@@ -125,3 +125,15 @@ Here is an example of the routing table file. It is designed for a switch with 5
 ```
 
 # HOW TO
+
+## How to Add Custom Routing Algorithms
+
+
+Before adding one custom routing algorithm, it is strongly suggested to review the code of the existing routing algorithms for similar topology.
+
+Steps to add a custom routing algorithm.
+- Design the routing algorithm and make up a unique name.
+- Regist the routing algorithm in `EsynetRoutingAlg` in `esynet_global.h`. Add one item in the enumerate corresponding to the new routing algorithm.
+- Regist the routing algorithm in `EsynetConfig`. Add the name of the routing algorithm as a valid value to option `-routing_alg` in `EsynetConfig::insertVariables` in `esynet_config.cc`. Modify the function `EsynetConfig::preDefineCheck` so that the configuration can pass check.
+- Add a function for the routing algorithm in `EsynetRouter`. Add the declaration in `esynet_router_unit.h` and add the implementation in `esynet_router_unit.cc`.
+- Regist the routing algorithm in `EsynetRouter`. Add one item in the switch-case structure in `EsynetRouter::EsynetRouter`. When the command line selects the added routing algorithm, the pointer to the new function can be assigned to `EsynetRouter::m_curr_algorithm`.
