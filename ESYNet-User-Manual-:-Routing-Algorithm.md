@@ -8,8 +8,9 @@ The routing algorithm determines the output port and the virtual channel in the 
 
 The forward directions are stored by `EsynetRouter::addRouting`. If the routing decisions have not been registered by `EsynetRouter::addRouting`, the packet cannot be forward.
 
-* [Built-in Routing Algorithm](#Built-in-Routing-Algorithm)
+* [Built-in Routing Algorithms](#Built-in-Routing-Algorithms)
 * [Table-based Routing Algorithm](#Table-based-Routing-Algorithm)
+* [HOW TO](#HOW-TO)
 
 # Built-in Routing Algorithms
 
