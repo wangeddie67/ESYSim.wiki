@@ -94,6 +94,8 @@ The routing table has two levels of the index. The first level index is the dest
 
 Each item can consist of several forward directions for different source NIs. Thus, the second level of the index is just the index of a vector. The source NI to distinguish different forward addresses is filled in the first field of STL pair. If there is only one forward direction, the field of source NI should be filled with `-1`.
 
+See `EsynetRouter::algorithmTable`.
+
 ## Routing Table File
 
 The routing table file used by the table-based routing algorithm is specified by option `-routing_table`. The routing table file is a text file. Each line in the text file presents one item in the routing table. Each line has the following fields:
@@ -109,4 +111,12 @@ The routing table field must address the following rules. Otherwise, the simulat
 - The destination NI of all lines with the same current router must cover all NI so that the destination NI can index the routing table.
 - Either there is only one line for the same current router and the destination NI with the source NI of `-1`, or the source NI of all lines with the same current router and destination NI covers all NI. Thus, the routing table can provide the forward direction for all packets.
 
-See `EsynetRouter::algorithmTable`.
+Here is an example of the routing table file. It is designed for a switch with 5 NIs. First column is 0 because there is only one router with id of 0. The second column covers all 5 NIs. The third column is `-1` because the forward direction does not depend on the source NI. The forth and fifth column are the output port and virtual channel.
+```
+0    0    -1    0    0
+0    1    -1    1    0
+0    2    -1    2    0
+0    3    -1    3    0
+0    4    -1    4    0
+```
+
