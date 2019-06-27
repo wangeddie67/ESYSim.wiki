@@ -34,7 +34,27 @@ The flit with the grant from SA delivers through the crossbar during switch trav
 
 Please see []() for the details of the implementation.
 
-### Arbiter
+## Variables and the structure
+
+This section introduces the corresponding hardware structures of the variables in `EsynetRouter`.
+
+`EsynetRouter::m_input_port` illustrates the input ports in the router, which is a vector of `EsynetInputPort`. Each item in the vector corresponding to one physical port. The `EsynetInputPort` is also a vector of the virtual channels `EsynetInputVirtualChannel`. Each virtual channel has its own input buffer `EsynetInputVirtualChannel::m_input_buffer`. 
+
+Each physical port `EsynetInputPort` stores the connected port in the neighbor router. Each virtual channel stores the status of pipeline, the required forward direction by the routing algorithm and the forward direction granted by the virtual channel allocation.
+
+`EsynetRouter::m_output_port` illustrate the output ports in the router, which is a vector of `EsynetOutputPort`. Each item in the vector corresponding to one physical port. Each physical port has one buffer. `EsynetOutputPort` is also a vector of the virtual channels `EsynetOutputVirtualChannel`.
+
+Each phsical port `EsynetOutputPort` stores the connected port int eh neighbor router, and the status of the connected link. Each virtual channel stores the assigned virtual channel by the virtual channel allocation and the credit value.
+
+`EsynetRouter` provides 4 group of arbiters used in VC or SA stage. `EsynetRouter::m_vc_input_arbiter` and `EsynetRouter::m_vc_output_arbiter` are provided for each virtual channel while `EsynetRouter::m_port_input_arbiter` and `EsynetRouter::m_port_output_arbiter` are provided for each physical channel. 
+
+`EsynetRouter::m_vc_input_arbiter` are used in the first stage of VA, and `EsynetRouter::m_vc_output_arbiter` are used in the second stage of VA. `EsynetRouter::m_port_input_arbiter` are used in the first step of SA and `EsynetRouter::m_port_output_arbiter` are used in the second step of SA.
+
+`EsynetRouter` only provides one function pointer (`EsynetRouter::m_curr_algorithm`) to routing algorithm. Thus, the routing algorithm should cover the situation of all input ports. `EsynetRouter::m_routing_table` stores the loop up table for table-based routing algorithms.
+
+`EsynetRouter` also provides a power module (`EsynetRouter::m_power_unit`) and a statistics unit (`EsynetRouter::m_statistics_unit`).
+
+# Arbiter
 
 Arbiters are implemented in the routers for virtual channel allocation and 
 switch arbitration. There are several popular arbiters. See "Principles and 
