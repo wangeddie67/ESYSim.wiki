@@ -26,6 +26,7 @@ These options are used to specify the topology, routing algorithm, and switch me
 -routing_table <file_path_with_extension>
 -arbiter [Random|RR|Matrix]
 -switch [Wormhole|Ring]
+-crossbar [PhysicalChannel|VirtualChannel]
 -ni_buffer_size <integar>
 -ni_interrupt_delay <integar>
 -network_cfg_file_enable
@@ -56,6 +57,8 @@ These options are used to specify the topology, routing algorithm, and switch me
 - Option `-arbiter` specifies the type of arbiter.
 
 - Option `-switch` specifies the switch method. `Ring` is only valid for the ring topology.
+
+- Option `-crossbar` specifies the size of crossbar. `PhysicalChannel` means the number of inputs of the crossbar is as same as the number of physical channels. `VirtualChannel` means the number of inputs of the crossbar is as same as the number of all virtual channels.
 
 - Option `-ni_buffer_size` specifies the number of slots of the NI.
 
