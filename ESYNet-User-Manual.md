@@ -41,7 +41,9 @@ Download the code from GitHub. One way is to download the full package of ESYSim
 ```shell
 git clone https://github.com/wangeddie67/ESYSim.git
 cd ESYSim
+git checkout -b esynet origin/esynet
 git checkout esynet
+git pull origin esynet
 ```
 
 The other way is to download the `esynet` branch only.
