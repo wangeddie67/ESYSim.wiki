@@ -59,7 +59,7 @@ cd ESYSim/esynet
 make
 ```
 
-After compiling, the executable file `esynet` can be found in the folder `esynet/bin`. Run `esynet` directly to verify the installation.
+After compiling, the executable file `esynet` can be found in the folder `ESYSim/bin`. Run `esynet` directly to verify the installation.
 
 ```shell
 cd ESYSim/bin
