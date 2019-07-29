@@ -60,14 +60,15 @@ ESYSIM_ROOT := /home/snake1989/ESYSim
 Run make file
 
 ```shell
+cd ESYSim
 make
 ```
 
 After compiling, the executable file `esynet` can be found in the folder `ESYSim/bin`. Run `esynet` directly to verify the installation.
 
 ```shell
-cd ESYSim/bin
-./esynet
+cd ESYSim
+./bin/esynet
 ```
 
 Doxygen is necessary to generate the implementing document. Run following command in the direction of `ESYSim`.
