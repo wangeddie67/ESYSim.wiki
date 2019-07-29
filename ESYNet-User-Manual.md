@@ -52,10 +52,14 @@ The other way is to download the `esynet` branch only.
 git clone -b esynet https://github.com/wangeddie67/ESYSim.git
 ```
 
-After downloading, enter `esynet` folder and run Makefile.
+Configure the root path of the project. Open `makefile.rule` and change the value `ESYSIM_ROOT`.
+```shell
+ESYSIM_ROOT := /home/snake1989/ESYSim
+```
+
+Run make file
 
 ```shell
-cd ESYSim/esynet
 make
 ```
 
