@@ -12,15 +12,18 @@ The network configuration file has file extension of `.netcfg`. The parameters a
 
 ## File Head
 
-The XML head should specify the `version` and `encoding` as follow:
+The file head and top level tag are as follow:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8" ?>
+<networkcfg>
+    Network configuration parameters.
+</networkcfg>
 ```
 
 ## Network Configuration Parameters
 
-The top level defines network configuration parameters.
+Paramters to define network configuration are as follow:
 
 ```XML
 <networkcfg>
@@ -30,33 +33,49 @@ The top level defines network configuration parameters.
         <data index="1">4</data>
     </size>
     <template_router_cfg>
-        ...
+        Router configuration paramters.
     </template_router_cfg>
     <template_ni_cfg>
-        ...
+        NI configuration parameters.
     </template_ni_cfg>
     <router_cfg size="16">
         <data index="0">
-            ...
+            Router configuration paramters of router 0.
         </data>
         <data index="1">
-            ...
+            Router configuration paramters of router 1.
         </data>
         ...
     </router_cfg>
     <ni_cfg size="16">
         <data index="0">
-            ...
+            NI configuration parameters of NI 0.
         </data>
         <data index="1">
-            ...
+            NI configuration parameters of NI 1.
         </data>
         ...
     </ni_cfg >
 </networkcfg>
 ```
 
+- `topology`: Specify the network topology by integar value. The map between integar value and topology is as follow.
 
+| Value | Enumerate | Topology | Diamension |
+| ---- | ---- | ---- | ---- |
+| `0` | `NT_SWITCH` | Single switch | 0 |
+| `1` | `NT_RING` | Double ring | 1 |
+| `2` | `NT_MESH_2D` | 2D Mesh | 2 |
+| `3` | `NT_TORUS_2D` | 2D Torus | 2 |
+| `4` | `NT_MESH_DIA` | Diamensional Mesh | >=1 |
+| `5` | `NT_TORUS_DIA` | Diamensional Torus | >=1 |
+| `6` | `NT_IRREGULAR` | Irregular topology | 1 |
+
+- `size`:
+- `template_router_cfg`:
+- `template_ni_cfg`:
+- `router_cfg`:
+- `ni_cfg`:
 
 ## Parameters
 
