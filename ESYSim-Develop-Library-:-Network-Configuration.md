@@ -57,6 +57,7 @@ One router must have 2n+1 (n>=2) physical channels. Channel 0 is assigned to NI.
 The ports are connected according their axis and direction on axis.
 
 ## Diamension Mesh/Torus
+
 Diamension mesh and diamension torus is an abstraction of pipeline bus, ring, mesh, torus and cube topology. It is majorly used to simulate 3D topology, which is very popular in researches since 3D stack technology becomes more and more realiable.
 
 The port connection is an extension of 2D mesh/torus. Channel 0 is assigned to NI. Thus, one router must have more than 2n+1 ports, n is the number of diamension. By default, channel (2n)*i+2k+1 (i>=0) is assigned to the up direction on axis k; channel (2n)*i+2k+2 (i>=0) is assigned to the down direction on axis k. The ports are connected according their axis and direction on axis.
@@ -70,10 +71,6 @@ Several methods can generate and modify the network configuration file.
 - ESYNet can generate a network configuration file for a regular network structure. The routers are homogeneous in regular network structures. 
 - A seperate tool, netcfgeditor, is provided to create and modify the network configuration file for regular or irregular network structure.
 - VisualNoC provides graphic interface to create regular and irregular network structure intuitively.
-
-# Network Configuration File
-
-The network configuration file has file extension of `.netcfg`. The parameters are organized in XML format.
 
 ## File Head
 
@@ -237,3 +234,7 @@ Template NI does not need to specify `id`, `connect_router` and `connect_port`. 
 - `pipe_cycle`: The cycle of pipeline in simulation resolution. 
 - `buffer_size`: Size of ejection buffer. Used if `interrupt_delay` is not 0.
 - `interrupt_delay`: Delay to response interrupt triggered by NI in simulation resolution (not pipeline cycle). If `interrupt_delay` is not 0, packets is stored in the ejection buffer until time-out.
+
+# Network Configuration Interface
+
+This section describes the program interface of network configuration library `EsyNetCfg`.
