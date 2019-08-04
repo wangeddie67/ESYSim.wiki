@@ -2,7 +2,7 @@ This chapter introduces the network configuration library for ESYSim. This libra
 
 The following sections are organized as follow:
 - [Terminology](#Terminology）
-- [Rules to Build Regular Topology](#Rule-to-Build-Regular-Topology)
+- [Rules to Build Regular Topology](#Rules-to-Build-Regular-Topology)
 - [Network Configuration File](#Network-Configuration-File)
 - [Network Configuration Interface](#Network-Configuration-Interface)
 
