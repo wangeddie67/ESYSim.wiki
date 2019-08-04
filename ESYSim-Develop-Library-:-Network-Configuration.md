@@ -1,13 +1,25 @@
 This chapter introduces the network configuration library for ESYSim. This library provides a data structure storing the network configuration used by ESYNet and VisualNoC.
 
 The following sections are organized as follow:
-- [Terminology](#Terminology）
-- [Rules to Build Regular Topology](#Rules-to-Build-Regular-Topology)
-- [Network Configuration File](#Network-Configuration-File)
-- [Network Configuration Interface](#Network-Configuration-Interface)
+- [Terminology](#Terminology) defines the terminolgies to describe the network topology.
+- [Rules to Build Regular Topology](#Rules-to-Build-Regular-Topology) describes that how the library builds a regular topology.
+- [Network Configuration File](#Network-Configuration-File) describes the structure of network configuration file.
+- [Network Configuration Interface](#Network-Configuration-Interface) describes the program interface of network configuration library.
 
 # Terminology
 
+This section introduces the terminologies used to describe the topology.
+
+## Topology
+
+The network topology defines the connection of network components (routers and interface). 
+
+
+## Axis
+
+## Axis direction
+
+##
 
 # Rules to Build Regular Topology
 
