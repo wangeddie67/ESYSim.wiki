@@ -77,7 +77,39 @@ Paramters to define network configuration are as follow:
 - `router_cfg`: Configuration of each router. Attribute `size` is necessary to specify the nubmer of routers. Tag `data` under tag `router_cfg` is used to specify the configuration of each router. Attribute `index` specifies the index of routers (array index). There are the parameters of one router under tag `data`.
 - `ni_cfg`: Configuration of each NI. Attribute `size` is necessary to specify the nubmer of NIs. The number of NIs are not as same as the number of routers. Tag `data` under tag `ni_cfg` is used to specify the configuration of each router. Attribute `index` specifies the index of NIs (array index). There are the parameters of one NI under tag `data`.
 
-## Parameters
+### Router Configuration Parameters
+
+Paramters to define router configuration are as follow:
+
+```XML
+<id>0</id>
+<position>
+    <x>0</x>
+    <y>0</y>
+</position>
+<port_cfg size="5">
+    <data index="0">
+        Port configuration parameters of port 0
+    </data>
+    <data index="1">
+        Port configuration parameters of port 1
+    </data>
+    ...
+</port_cfg>
+<pipe_cycle>1</pipe_cycle>
+```
+
+- `id`: Id of router.
+- `position`: The id of connected router. The id should point to a valid router.
+- `connect_port`: The id of connected physical port. The physical port should exist.
+
+Template NI does not need to specify `id`, `connect_router` and `connect_port`. When construct network configuration based on template NI, the `id`, `connect_router` and `connect_port` are specified according to topology.
+
+- `pipe_cycle`: The cycle of pipeline in simulation resolution. If NI is longer, 
+- `buffer_size`: Size of ejection buffer. Used if `interrupt_delay` is not 0.
+- `interrupt_delay`: Delay to response interrupt triggered by NI in simulation resolution (not pipeline cycle). If `interrupt_delay` is not 0, packets is stored in the ejection buffer until time-out.
+
+### Network Interface Configuration Parameters
 
 Paramters to define network interface configuration are as follow:
 
