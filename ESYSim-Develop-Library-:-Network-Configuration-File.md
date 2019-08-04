@@ -79,4 +79,23 @@ Paramters to define network configuration are as follow:
 
 ## Parameters
 
+Paramters to define network interface configuration are as follow:
 
+```XML
+<id>15</id>
+<connect_router>15</connect_router>
+<connect_port>0</connect_port>
+<pipe_cycle>1</pipe_cycle>
+<buffer_size>10</buffer_size>
+<interrupt_delay>100</interrupt_delay>
+```
+
+- `id`: Id of network interface.
+- `connect_router`: The id of connected router. The id should point to a valid router.
+- `connect_port`: The id of connected physical port. The physical port should exist.
+
+Template NI does not need to specify `id`, `connect_router` and `connect_port`. When construct network configuration based on template NI, the `id`, `connect_router` and `connect_port` are specified according to topology.
+
+- `pipe_cycle`: The cycle of pipeline in simulation resolution. If NI is longer, 
+- `buffer_size`: Size of ejection buffer. Used if `interrupt_delay` is not 0.
+- `interrupt_delay`: Delay to response interrupt triggered by NI in simulation resolution (not pipeline cycle). If `interrupt_delay` is not 0, packets is stored in the ejection buffer until time-out.
