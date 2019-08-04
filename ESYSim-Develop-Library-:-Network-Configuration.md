@@ -1,8 +1,17 @@
 This chapter introduces the network configuration library for ESYSim. This library provides a data structure storing the network configuration used by ESYNet and VisualNoC.
 
-The structure of these chapter is organized as follow:
-- [Terminology]
-- 
+The following sections are organized as follow:
+- [Terminology](#Terminology）
+- [Rules to Build Regular Topology](#Rule-to-Build-Regular-Topology)
+- [Network Configuration File](#Network-Configuration-File)
+- [Network Configuration Interface](#Network-Configuration-Interface)
+
+# Terminology
+
+
+# Rules to Build Regular Topology
+
+# Network Configuration File
 
 The network configuration is described by the network configuration file. This file is accepted by ESYNet and VisualNoC. Moreover, it is part of the System-on-Chip configuration file. The parameters are organized in XML format. The file extension must be `.netcfg`.
 
