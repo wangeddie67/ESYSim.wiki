@@ -22,11 +22,17 @@ Network configuration library can generate the regular topology based on several
 
 ## Diamension
 
-The concept of diamension is very important to describe regular topology. 
+The concept of diamension, which is adapted from geometry, is very important to describe regular topologies in ESYSim. Ring, mesh/torus can also be abstracted to a cube as shown below:
 
-## Axis direction
+| Diamension | Cannot loop in one axis | Can loop in one axis |
+| 1 | Bus | Ring |
+| 2 | 2D-Mesh | 2D-Torus |
+| 3 | 3D-Mesh | 3D-Torus |
+| >=4 | Multi-diamension Mesh | Multi-diamension Torus |
 
-## Regular topology
+The routers are labeled through lower axis to higher axis. Take 2D mesh/torus topology as example, router 0-7 have the same coordinate on Y axis and different coordinates on X axis. Router 0/8/16 have the same coordinate on X axis but different coordinates on Y axis. For 2D/3D topology, axis 0 is renamed as X, axis 1 is renamed as Y, and axis 2 is renamed as Z. 
+
+Unless the port connects to a NI, ports are assigned to different axises. For example, port 1 and 2 are assigned to axis 0, port 3 and 4 are assigned to axis 1, and so on. Ports can only connect to other ports on the same axis. There are up and down directions on one axis. Up direction means the port connects to the router with higher coordinate on this axis; down direction means the port connects to the router with lower coordinate on this axis. For example, port 1 of router 0 connects to port 2 of router 1 while port 2 of router 0 connects to port 1 of router 7 in a 8-router ring network.
 
 # Rules to Build Regular Topology
 
