@@ -510,4 +510,32 @@ Template NI does not need to specify `id`, `connect_router` and `connect_port`. 
 
 # Network Configuration Interface
 
-This section describes the program interface of network configuration library `EsyNetCfg`.
+This section describes the program interface of network configuration library. For the detail description of data structures and functions, please check doxygen document.
+
+## Data Structure
+
+Network configuration library contains several data structure:
+- `EsyNetCfg` contains the parameters of the network configuration. 
+  - `EsyNetCfg` also includes an entity of `EsyNetCfgRouter` and an entity of `EsyNetCfgNI` to define the paramters of the template router and NI.
+  - `EsyNetCfg` also includes a vector of `EsyNetCfgRouter` and a vector of `EsyNetCfgNI` to define the paramters of routers and NIs.
+- `EsyNetCfgRouter` contains the parameters of the router configuration.
+  - `EsyNetCfgRouter` also includes a vector of `EsyNetCfgPort` to define the parameters of all physical ports.
+- `EsyNetCfgPort` contains the paramters of the physical port configuration.
+- `EsyNetCfgNI` contains the paramters of the NI configuration.
+
+## Enumerate
+
+Network configuration library contains several enumerate definition:
+- `EsyNetCfgPort::PortDirection` dominates the direction in GUI graphics.
+- `EsyNetCfgPort::PortAxisDirection` dominates the direction on the axis.
+- `EsyNetCfg::NoCTopology` dominates the network topology.
+
+Network configuration library provides static methods to convert the enumerate value to string.
+```C++
+static std::string EsyNetCfg::nocTopologyStrVector( int i );
+static std::string EsyNetCfgPort::portDirection2Str( int i );
+static std::string EsyNetCfgPort::portDirection2ShortStr( int i );
+static std::string EsyNetCfgPort::portAxisDirection2Str( int i );
+```
+`portDirection2Str` returns the full name of port direction, while `portDirection2ShortStr` returns the short name of directon, as `N`, `S`, `E`, `W`, `NE`, `NW`, `SE`, `SW`.
+
