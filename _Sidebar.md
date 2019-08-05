@@ -13,5 +13,5 @@
 * [Network Interface Module](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Interface-Module)
 * [Trace File](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Trace-File)
 
-[ESYSim Develop Manual](https://github.com/wangeddie67/ESYSim/wiki/ESYSim-Develop-Library)
+ESYSim Develop Manual
 * [Network Configuration](https://github.com/wangeddie67/ESYSim/wiki/ESYSim-Develop-Library-:-Network-Configuration)
