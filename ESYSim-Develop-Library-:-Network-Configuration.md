@@ -198,6 +198,143 @@ Diamension mesh and diamension torus is an abstraction of pipeline bus, ring, me
 
 The port connection is an extension of 2D mesh/torus. Channel 0 is assigned to NI. Thus, one router must have more than 2n+1 ports, n is the number of diamension. By default, channel (2n)*i+2k+1 (i>=0) is assigned to the up direction on axis k; channel (2n)*i+2k+2 (i>=0) is assigned to the down direction on axis k. The ports are connected according their axis and direction on axis.
 
+Example:
+```
+Topology=MD-Mesh
+Size={3,3,2}
+
+    Router    |                    Port                     |               NI
+              |       In  In   Out  Out Neig Neig      Axis |              Conn Conn        Int
+  ID   Pipe   |  ID   VC  Buf  VC   Buf R/NI Port Axis Dir  |  ID   Pipe   Rout Port  Buf  Delay
+--------------|---------------------------------------------|--------------------------------------
+   0 1.000000 |   0    1   10    1   10    0    0   NI      |   0 1.000000    0    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10    9    1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10    3    3    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10    1    5    0   Upward
+   1 1.000000 |   0    1   10    1   10    1    0   NI      |   1 1.000000    1    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   10    1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10    4    3    1   Upward
+              |   5    1   10    1   10    0    6    0 Downward
+              |   6    1   10    1   10    2    5    0   Upward
+   2 1.000000 |   0    1   10    1   10    2    0   NI      |   2 1.000000    2    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   11    1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10    5    3    1   Upward
+              |   5    1   10    1   10    1    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+   3 1.000000 |   0    1   10    1   10    3    0   NI      |   3 1.000000    3    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   12    1    2   Upward
+              |   3    1   10    1   10    0    4    1 Downward
+              |   4    1   10    1   10    6    3    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10    4    5    0   Upward
+   4 1.000000 |   0    1   10    1   10    4    0   NI      |   4 1.000000    4    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   13    1    2   Upward
+              |   3    1   10    1   10    1    4    1 Downward
+              |   4    1   10    1   10    7    3    1   Upward
+              |   5    1   10    1   10    3    6    0 Downward
+              |   6    1   10    1   10    5    5    0   Upward
+   5 1.000000 |   0    1   10    1   10    5    0   NI      |   5 1.000000    5    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   14    1    2   Upward
+              |   3    1   10    1   10    2    4    1 Downward
+              |   4    1   10    1   10    8    3    1   Upward
+              |   5    1   10    1   10    4    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+   6 1.000000 |   0    1   10    1   10    6    0   NI      |   6 1.000000    6    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   15    1    2   Upward
+              |   3    1   10    1   10    3    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10    7    5    0   Upward
+   7 1.000000 |   0    1   10    1   10    7    0   NI      |   7 1.000000    7    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   16    1    2   Upward
+              |   3    1   10    1   10    4    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    1   10    1   10    6    6    0 Downward
+              |   6    1   10    1   10    8    5    0   Upward
+   8 1.000000 |   0    1   10    1   10    8    0   NI      |   8 1.000000    8    0   10 100.000000 
+              |   1    0   10    0   10   -1   -1    2 Downward
+              |   2    1   10    1   10   17    1    2   Upward
+              |   3    1   10    1   10    5    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    1   10    1   10    7    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+   9 1.000000 |   0    1   10    1   10    9    0   NI      |   9 1.000000    9    0   10 100.000000 
+              |   1    1   10    1   10    0    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10   12    3    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10   10    5    0   Upward
+  10 1.000000 |   0    1   10    1   10   10    0   NI      |  10 1.000000   10    0   10 100.000000 
+              |   1    1   10    1   10    1    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10   13    3    1   Upward
+              |   5    1   10    1   10    9    6    0 Downward
+              |   6    1   10    1   10   11    5    0   Upward
+  11 1.000000 |   0    1   10    1   10   11    0   NI      |  11 1.000000   11    0   10 100.000000 
+              |   1    1   10    1   10    2    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    0   10    0   10   -1   -1    1 Downward
+              |   4    1   10    1   10   14    3    1   Upward
+              |   5    1   10    1   10   10    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+  12 1.000000 |   0    1   10    1   10   12    0   NI      |  12 1.000000   12    0   10 100.000000 
+              |   1    1   10    1   10    3    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10    9    4    1 Downward
+              |   4    1   10    1   10   15    3    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10   13    5    0   Upward
+  13 1.000000 |   0    1   10    1   10   13    0   NI      |  13 1.000000   13    0   10 100.000000 
+              |   1    1   10    1   10    4    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10   10    4    1 Downward
+              |   4    1   10    1   10   16    3    1   Upward
+              |   5    1   10    1   10   12    6    0 Downward
+              |   6    1   10    1   10   14    5    0   Upward
+  14 1.000000 |   0    1   10    1   10   14    0   NI      |  14 1.000000   14    0   10 100.000000 
+              |   1    1   10    1   10    5    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10   11    4    1 Downward
+              |   4    1   10    1   10   17    3    1   Upward
+              |   5    1   10    1   10   13    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+  15 1.000000 |   0    1   10    1   10   15    0   NI      |  15 1.000000   15    0   10 100.000000 
+              |   1    1   10    1   10    6    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10   12    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    0   10    0   10   -1   -1    0 Downward
+              |   6    1   10    1   10   16    5    0   Upward
+  16 1.000000 |   0    1   10    1   10   16    0   NI      |  16 1.000000   16    0   10 100.000000 
+              |   1    1   10    1   10    7    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10   13    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    1   10    1   10   15    6    0 Downward
+              |   6    1   10    1   10   17    5    0   Upward
+  17 1.000000 |   0    1   10    1   10   17    0   NI      |  17 1.000000   17    0   10 100.000000 
+              |   1    1   10    1   10    8    2    2 Downward
+              |   2    0   10    0   10   -1   -1    2   Upward
+              |   3    1   10    1   10   14    4    1 Downward
+              |   4    0   10    0   10   -1   -1    1   Upward
+              |   5    1   10    1   10   16    6    0 Downward
+              |   6    0   10    0   10   -1   -1    0   Upward
+```
+
 # Network Configuration File
 
 The network configuration is described by the network configuration file. This file is accepted by ESYNet and VisualNoC. Moreover, it is part of the System-on-Chip configuration file. The parameters are organized in XML format. The file extension must be `.netcfg`.
