@@ -512,7 +512,7 @@ Template NI does not need to specify `id`, `connect_router` and `connect_port`. 
 
 This section describes the program interface of network configuration library. For the detail description of data structures and functions, please check doxygen document.
 
-## Data Structure
+## Data Structures
 
 Network configuration library contains several data structure:
 - `EsyNetCfg` contains the parameters of the network configuration. 
