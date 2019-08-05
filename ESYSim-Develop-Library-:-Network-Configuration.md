@@ -64,6 +64,34 @@ Ring topology is very common in multi-core processors. Each router connects a cl
 
 One router must have 2n+1 (n>=1) physical channels. Channel 0 is assigned to NI. Channel 2i+1 (0<=i<n) (e.g. 1, 3, etc.) is assigned to the up direction on axis 0; channel 2i+2 (0<=i<n) (e.g. 2, 4, etc.) is assigned to the down direction on axis 0. The ports are connected according their axis and direction on axis.
 
+```
+Topology=Ring
+Size={6}
+
+    Router    |                    Port                     |               NI
+              |       In  In   Out  Out Neig Neig      Axis |              Conn Conn        Int
+  ID   Pipe   |  ID   VC  Buf  VC   Buf R/NI Port Axis Dir  |  ID   Pipe   Rout Port  Buf  Delay
+--------------|---------------------------------------------|--------------------------------------
+   0 1.000000 |   0    1   10    1   10    0    0   NI      |   0 1.000000    0    0   10 100.000000 
+              |   1    1   10    1   10    5    2    0 Downward
+              |   2    1   10    1   10    1    1    0   Upward
+   1 1.000000 |   0    1   10    1   10    1    0   NI      |   1 1.000000    1    0   10 100.000000 
+              |   1    1   10    1   10    0    2    0 Downward
+              |   2    1   10    1   10    2    1    0   Upward
+   2 1.000000 |   0    1   10    1   10    2    0   NI      |   2 1.000000    2    0   10 100.000000 
+              |   1    1   10    1   10    1    2    0 Downward
+              |   2    1   10    1   10    3    1    0   Upward
+   3 1.000000 |   0    1   10    1   10    3    0   NI      |   3 1.000000    3    0   10 100.000000 
+              |   1    1   10    1   10    2    2    0 Downward
+              |   2    1   10    1   10    4    1    0   Upward
+   4 1.000000 |   0    1   10    1   10    4    0   NI      |   4 1.000000    4    0   10 100.000000 
+              |   1    1   10    1   10    3    2    0 Downward
+              |   2    1   10    1   10    5    1    0   Upward
+   5 1.000000 |   0    1   10    1   10    5    0   NI      |   5 1.000000    5    0   10 100.000000 
+              |   1    1   10    1   10    4    2    0 Downward
+              |   2    1   10    1   10    0    1    0   Upward
+```
+
 ## 2D Mesh/Torus
 
 2D mesh topology became more and more popular in many-core processors because the high bandwidth and flexibility. Each router connects a cluster of process elements, includes cores, memories or peripherals. Each router connects to its north, south, west and east neighbor routers as well as the local network interface.
