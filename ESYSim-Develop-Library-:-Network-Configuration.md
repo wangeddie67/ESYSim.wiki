@@ -609,3 +609,51 @@ It is worth to notice that, after modifying the parameter configurations of rout
 
 Because the number of NIs is accumulated by the number of NIs connected to each router, the total number of NIs as well as the router id to each NI and the NI id to each router will be changed if the connection is modified. Therefore, it is necessary to call `updateNI()` after modifying irregular topology.
 
+## Store and Read Network Configuration File
+
+### Write Network Configuration File
+
+`EsyNetCfg` provides function `writeXml` to write the network configuration into the file specified by `fname`.
+```C++
+EsyXmlError writeXml( const std::string & fname );
+```
+
+The flow to write configuration file is as folllow:
+- Open file specified by argument `fname`.
+- Write network configuration paramter by `EsyNetCfg::writeXml`.
+- Write parameters of the template router configuration by `EsyNetCfgRouter::writeXml`.
+  - Write parameters of configuration of each port by `EsyNetCfgPort::writeXml`.
+- Write parameters of the template NI configuration by `EsyNetCfgNI::writeXml`.
+- Write parameters of configuration of each router by `EsyNetCfgRouter::writeXml`.
+  - Write parameters of configuration of each port by `EsyNetCfgPort::writeXml`.
+- Write parameters of configuration of each NI by `EsyNetCfgNI::writeXml`.
+
+This function returns the XML structure.
+
+### Read Network Configuration File
+
+`EsyNetCfg` provides function `writeXml` to write the network configuration into the file specified by `fname`.
+```C++
+EsyXmlError readXml( const std::string & fname );
+```
+
+The flow to write configuration file is as folllow:
+- Open file specified by argument `fname`.
+- Read network configuration paramter by `EsyNetCfg::writeXml`.
+- Read parameters of the template router configuration by `EsyNetCfgRouter::writeXml`.
+  - Read parameters of configuration of each port by `EsyNetCfgPort::writeXml`.
+- Read parameters of the template NI configuration by `EsyNetCfgNI::writeXml`.
+- Read parameters of configuration of each router by `EsyNetCfgRouter::writeXml`.
+  - Read parameters of configuration of each port by `EsyNetCfgPort::writeXml`.
+- Read parameters of configuration of each NI by `EsyNetCfgNI::writeXml`.
+
+This function returns the XML structure.
+
+### XML Error Structure
+
+`EsyXmlError` contains the information of error during parsing the XML file. `EsyXmlError::hasError()` can be used to check whether errors occur. `EsyXmlError::title()` and `EsyXmlError::text()` returns the information in string format.
+```C++
+bool EsyXmlError::hasError() { return !( m_error_type == NONEERROR ); }
+std::string EsyXmlError::title();
+std::string EsyXmlError::text();
+```
