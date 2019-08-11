@@ -578,5 +578,29 @@ for ( long i = 0; i < template_router_cfg.portNum(); i ++ )
 
 `EsyNetCfgRouter` provides methods to access and set all parameters.
 
-### Create a Irregular Topology
+### Update Network Configuration
+
+After creating network topology, network size, template router and template NI, calling `EsyNetCfg::updateNetwork()` to generate the parameters are all routers and NIs. 
+
+`EsyNetCfg` also provides another function `updateNI()` to update the parameters of NIs if the connection of network is changed.
+
+### Modify an Irregular Topology
+
+`EsyNetCfg` provides methods to access the configuration of routers and NIs. 
+
+```C++
+EsyNetCfg netcfg(...)    // Create network configuration
+for ( long i = 0; i < netcfg.routerCount(); i ++ )
+{
+    EsyNetCfgRouter & router_cfg = netcfg.router( i );
+    ... // Modify parameters of one router
+}
+for ( long i = 0; i < netcfg.niCount(); i ++ )
+{
+    EsyNetCfgNI & ni_cfg = netcfg.ni( i );
+    ... // Modify parameters of one NI
+}
+```
+
+It is worth to notice that, after modifying the parameter configurations of routers and NIs, the correct of connection should be guaranteed by the users rather than the library.
 
