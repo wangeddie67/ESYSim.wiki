@@ -539,3 +539,44 @@ static std::string EsyNetCfgPort::portAxisDirection2Str( int i );
 ```
 `portDirection2Str` returns the full name of port direction, while `portDirection2ShortStr` returns the short name of directon, as `N`, `S`, `E`, `W`, `NE`, `NW`, `SE`, `SW`.
 
+## Create New Network Configuration
+
+The general flow to create network configuration is as follow:
+- Create regular topology, template router and NI.
+- Update network configuration with template router and template NI.
+- Modify network configuration of irregular router and NI.
+
+### Create a Regular Topology
+
+`EsyNetCfg` provides a construction function to create a topology as follow.
+
+```C++
+EsyNetCfg( NoCTopology topology, const std::vector< long >& size
+    , double pipe_cycle, long phy_port, long input_vc_num, long output_vc_num, long input_buffer, long output_buffer
+    , double ni_pipe_cycle, long ni_buffer, double ni_interrupt_delay
+    );
+```
+
+This function provides all necessary parameters to create a regular network.
+- `topology` and `size` specify the network topology and size.
+- `pipe_cycle`, `phy_port` specify the parameters of the template router.
+- `input_vc_num`, `output_vc_num`, `input_buffer` and `output_buffer` specify the parameters of physical ports. All physical ports share these parameters.
+- `ni_pipe_cycle`, `ni_buffer` and `ni_interrupt_delay` specify the paramters of the template NI.
+
+The configuration of the template router has not been completed because physical ports are not necessary to share the same configuration by `input_vc_num`, `output_vc_num`, `input_buffer` and `output_buffer`. Hence, `EsyNetCfg` provides methods to access the structure of the template router. For example:
+
+```C++
+EsyNetCfg netcfg(...)    // Create network configuration
+EsyNetCfgRouter & template_router_cfg = netcfg.templateRouter()    // Get template router
+
+for ( long i = 0; i < template_router.portNum(); i ++ )
+{
+    EsyNetCfgPort & port_cfg = template_router_cfg.port( i );
+    ... // Modify parameters of one physical port in the template router.
+}
+```
+
+`EsyNetCfgRouter` provides methods to access and set all parameters.
+
+### Create a Irregular Topology
+
