@@ -653,7 +653,95 @@ This function returns the XML structure.
 
 `EsyXmlError` contains the information of error during parsing the XML file. `EsyXmlError::hasError()` can be used to check whether errors occur. `EsyXmlError::title()` and `EsyXmlError::text()` returns the information in string format.
 ```C++
-bool EsyXmlError::hasError() { return !( m_error_type == NONEERROR ); }
+bool EsyXmlError::hasError();
 std::string EsyXmlError::title();
 std::string EsyXmlError::text();
 ```
+
+# Network Configuration Editor
+
+To make it easy to modify the network configuration file, network configuration editor is provided in the set of tools. The execution file can be found in the direction `bin/networkcfgeditor`. 
+
+Network configuration editor works on network configuration file. Each operation includes read file, modify configuration, and write file. The network configuration file is specified by the option `-network_cfg_file_name`. Network configuration editor provides following functions (function is selected by options):
+- Create network configuration (`-create`)
+- Print network configuration (`-view`)
+- Modify network configuration (`-modify`)
+- Search parameters of specified network/router/port/ni (`-search`)
+
+## Create network configuration
+
+Option `-create` enbales the function to create network configuration. Meanwhile, following options are necessary to provide arguments for the construction function of `EsyNetCfg`:
+
+`-topology`, `-network_size`, `-pipe_cycle`, `-phy_number`, `-in_vc_number`, `-out_vc_number`, `-in_buffer_size`, `-out_buffer_size`, `-ni_pipe_cycle`, `-ni_buffer_size`, `-ni_interrupt_delay`.
+
+The generated network configuration is stored in the file specified by `-network_cfg_file_name` (no extension is necessary).
+
+## Print network configuration
+
+Option `-view` enbales the function to print the network configuration in a simple table mode. Each line in the table demonstrates the configuration of one physical port in one router. The configuration of the template router and the template NI does not print out.
+
+The network configuration comes from the file specified by `-network_cfg_file_name` (no extension is necessary).
+
+## Modify network configuration
+
+Option `-modify` enables the function to change the configuration of specified router, port and NI.
+
+The component to configurate is specified by following paramters.
+
+| `-template_router` | `-template_ni` | `-router_id` | `-port_id` | `-ni_id` | Component |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| true  |       |                 | valid index     |             | Port in template router |
+| true  |       |                 | not valid index |             | Template router |
+| false | true  |                 |                 |             | Template NI |
+| false | false | valid index     | valid index     |             | Specified router |
+| false | false | valid index     | not valid index |             | Port in specified router |
+| false | false | not valid index |                 | valid index | Specified NI |
+
+Only the modified parameters should be listed. The new value of parameters to change should be specified by options:
+
+`-pipe_cycle`, `-phy_number`, `-in_vc_number`, `-out_vc_number`, `-in_buffer_size`, `-out_buffer_size`, `-ni_pipe_cycle`, `-ni_buffer_size`, `-ni_interrupt_delay`.
+
+When the template router and template NI are modified, option `-update` enables `updateNetwork()` to update the configuration of routers and NIs. When the configuration of one router/port is modified, option `-update` enables `updateNI()` to udpate the configuration NIs and network connection.
+
+The parameters for the network (topology and network size) cannot be modified by the network configuration editor. It is suggest to generate a new network configuration if users want to change the topology and network size.
+
+The network configuration comes from the file specified by `-network_cfg_file_name` (no extension is necessary). After modification, the new network configuration is written into the same file specified by `-network_cfg_file_name`.
+
+## Print parameters
+
+Option `-search` enables the function to print parameters of specified components.
+
+The component to print is specified by following paramters.
+
+| `-template_router` | `-template_ni` | `-router_id` | `-port_id` | `-ni_id` | Component |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| true  |       |                 | valid index     |                 | Port in template router |
+| true  |       |                 | not valid index |                 | Template router |
+| false | true  |                 |                 |                 | Template NI |
+| false | false | valid index     | valid index     |                 | Specified router |
+| false | false | valid index     | not valid index |                 | Port in specified router |
+| false | false | not valid index |                 | valid index     | Specified NI |
+| false | false | not valid index |                 | not valid index | Network |
+
+The parameters are listed in expression `<tag> = <value>`. Each parameter print one variable.
+- Network: `topology`, `net_size`, `router_count`, `ni_count`
+- Port in template router: `in_vc_num`, `out_vc_num`, `in_buf_size`, `out_buf_size`, `axis`, `axis_dir`, `ni`
+- Template router: `pipe_cycle`, `port_num`
+- Template NI: `ni_pipe_cycle`, `ni_buf_size`, `ni_int_delay`
+- Port in specified router: `in_vc_num`, `out_vc_num`, `in_buf_size`, `out_buf_size`, `axis`, `axis_dir`, `ni`, `conn_router`, `conn_port`
+- Specified router: `pipe_cycle`, `port_num`
+- Specified NI: `ni_pipe_cycle`, `ni_buf_size`, `ni_int_delay`, `ni_conn_router`, `ni_conn_port`
+
+The network configuration comes from the file specified by `-network_cfg_file_name` (no extension is necessary).
+
+## Graphic User Interface
+
+In the folder `tools/netcfgeditor-py`, a command-line GUI script is provided for network configuration editor. The script can be run by following command:
+```C++
+./tools/netcfgeditor-py/netcfgeditor.py
+```
+Users can create and modify the network configuration file following the pages in the program.
+
+The script needs the environment of `python3`. Except basic library, the script also needs `pythondialog` which needs linux library `dialog`.
+
+`netcfgedtior-py` provides the graphic user interface. In the back-end, `netcfgeditor-py` calls `netcfgeditor` to create and modify the network configuration files.
