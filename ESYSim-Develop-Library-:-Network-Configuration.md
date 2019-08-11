@@ -580,7 +580,10 @@ for ( long i = 0; i < template_router_cfg.portNum(); i ++ )
 
 ### Update Network Configuration
 
-After creating network topology, network size, template router and template NI, calling `EsyNetCfg::updateNetwork()` to generate the parameters are all routers and NIs. 
+After creating network topology, network size, template router and template NI, calling `EsyNetCfg::updateNetwork()` to generate the parameters are all routers and NIs. The flow of `updateNetwork()` is as follow:
+- Copy the configuration of each router from the template routers.
+- Disable empty ports in Mesh topology.
+- Connect ports according to topology. If one port is connected to network interface, one NI is created and the paramters are copied from the template NIs.
 
 `EsyNetCfg` also provides another function `updateNI()` to update the parameters of NIs if the connection of network is changed.
 
@@ -602,5 +605,7 @@ for ( long i = 0; i < netcfg.niCount(); i ++ )
 }
 ```
 
-It is worth to notice that, after modifying the parameter configurations of routers and NIs, the correct of connection should be guaranteed by the users rather than the library.
+It is worth to notice that, after modifying the parameter configurations of routers and NIs, the correct of connection should be guaranteed by the users rather than the library. 
+
+Because the number of NIs is accumulated by the number of NIs connected to each router, the total number of NIs as well as the router id to each NI and the NI id to each router will be changed if the connection is modified. Therefore, it is necessary to call `updateNI()` after modifying irregular topology.
 
