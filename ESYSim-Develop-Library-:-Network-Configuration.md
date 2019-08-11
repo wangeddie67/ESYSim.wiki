@@ -569,7 +569,7 @@ The configuration of the template router has not been completed because physical
 EsyNetCfg netcfg(...)    // Create network configuration
 EsyNetCfgRouter & template_router_cfg = netcfg.templateRouter()    // Get template router
 
-for ( long i = 0; i < template_router.portNum(); i ++ )
+for ( long i = 0; i < template_router_cfg.portNum(); i ++ )
 {
     EsyNetCfgPort & port_cfg = template_router_cfg.port( i );
     ... // Modify parameters of one physical port in the template router.
