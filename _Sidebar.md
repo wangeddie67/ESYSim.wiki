@@ -15,4 +15,3 @@
 
 ESYSim Develop Manual
 * [Network Configuration](https://github.com/wangeddie67/ESYSim/wiki/ESYSim-Develop-Library-:-Network-Configuration)
-* [Network Configuration Editor](https://github.com/wangeddie67/ESYSim/wiki/ESYSim-Develop-Library-:-Network-Configuration-Editor)
