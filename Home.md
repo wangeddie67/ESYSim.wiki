@@ -10,8 +10,8 @@ ESYSim is a tool collection for many-core system simulation. It contains:
 * ESYMap: many-core system simulator with light-weight core model.
 * ESYNet: cycle-accurate network-on-chip simulator.
 * ESYNetRtl: RTL network-on-chip generator.
-* VisualNoC: virtualization platform for network-on-chip.
-* VisualArch: virtualization platform for the many-core system.
+* VisualNoC: visualization platform for network-on-chip.
+* VisualArch: visualization platform for the many-core system.
 
 # Installation
 
