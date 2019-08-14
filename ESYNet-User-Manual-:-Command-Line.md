@@ -112,7 +112,7 @@ ESYSim provides a general routing algorithm for diamension mesn and torus (`-rou
 
 Like 2D mesh and 2D torus, diamension mesh topology works with wormhole switch (`-switch Wormhole`). Meanwhile diamension torus topology works with wormhole switch but packets can only have 1 flit.
 
-# Custom Topology
+## Custom Topology
 
 ESYNet supports custom topology specified by network configuration file. The network configuration file is organized in XML format. Network configuration file can a tree topology. Moreover, such file can also describe regular topology with irregular routers.
 
