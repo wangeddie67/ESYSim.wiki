@@ -3,7 +3,6 @@
 * [Overview](#Overview)
 * [Command Line](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Command-Line)
 * [Simulation Engine](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Engine)
-* [Simulation Control](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Simulation-Control)
 * [Traffic Generator](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Traffic-Generator)
 * [Network Platform](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Network-Platform)
 * [Router Module](https://github.com/wangeddie67/ESYSim/wiki/ESYNet-User-Manual-:-Router-Module)
