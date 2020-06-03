@@ -34,7 +34,7 @@ make
 ```shell
 cd $ESYSIM_ROOT/esynet
 make cleanall
-make
+make esynet
 ```
 * Compile QtParallel
 ```shell
